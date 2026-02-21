@@ -1,4 +1,4 @@
-import org.bonitasoft.engine.gradle.PomUtils
+import org.kireibpm.engine.gradle.PomUtils
 
 apply plugin: 'java-test-fixtures'
 
@@ -6,11 +6,11 @@ dependencies {
     api platform(libs.jacksonBom)
     api platform(libs.bonitaArtifactsModelBom)
 
-    api "org.bonitasoft.engine:bonita-business-archive"
-    api "org.bonitasoft.engine:bonita-business-object-model"
-    api "org.bonitasoft.engine:bonita-profile-model"
-    api "org.bonitasoft.engine:bonita-organization-model"
-    api "org.bonitasoft.engine:bonita-application-model"
+    api libs.bonitaBusinessArchiveModel
+    api libs.bonitaBusinessObjectModel
+    api libs.bonitaProfileModel
+    api libs.bonitaOrganizationModel
+    api libs.bonitaApplicationModel
     api "com.fasterxml.jackson.core:jackson-databind"
     api libs.slf4jApi
     api "com.fasterxml.jackson.core:jackson-annotations"
@@ -29,7 +29,7 @@ dependencies {
     testImplementation 'org.jmockit:jmockit:1.44'
     testImplementation "net.javacrumbs.json-unit:json-unit-fluent:${Deps.jsonUnitVersion}"
 
-    testFixturesApi("org.bonitasoft.engine:bonita-business-object-model") {
+    testFixturesApi(libs.bonitaBusinessObjectModel) {
         artifact { classifier = 'tests' }
     }
     testFixturesImplementation "org.assertj:assertj-core:${Deps.assertjVersion}"

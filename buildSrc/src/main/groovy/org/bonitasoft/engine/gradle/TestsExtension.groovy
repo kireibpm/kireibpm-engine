@@ -1,4 +1,4 @@
-package org.bonitasoft.engine.gradle
+package org.kireibpm.engine.gradle
 
 class TestsExtension {
     String testPattern = "**/*Test.class"

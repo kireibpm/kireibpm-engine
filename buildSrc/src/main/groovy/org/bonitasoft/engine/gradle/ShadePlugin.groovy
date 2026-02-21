@@ -1,4 +1,4 @@
-package org.bonitasoft.engine.gradle
+package org.kireibpm.engine.gradle
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project

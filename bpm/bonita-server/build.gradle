@@ -1,4 +1,4 @@
-import org.bonitasoft.engine.gradle.ShadeDependency
+import org.kireibpm.engine.gradle.ShadeDependency
 
 plugins { id 'bonita-shade' }
 

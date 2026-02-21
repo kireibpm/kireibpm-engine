@@ -11,7 +11,7 @@
  * program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301, USA.
  **/
-package org.bonitasoft.engine.gradle.docker
+package org.kireibpm.engine.gradle.docker
 
 import groovy.transform.EqualsAndHashCode
 import groovy.transform.ToString

@@ -3,7 +3,7 @@ apply plugin: libs.plugins.taskInfo.get().pluginId
 allprojects {
     apply plugin: 'maven-publish'
 
-    group = 'org.bonitasoft.engine'
+    group = 'org.kireibpm.engine'
     
     tasks.withType(Copy).configureEach {
         setDuplicatesStrategy(DuplicatesStrategy.INCLUDE)

@@ -1,4 +1,4 @@
-import org.bonitasoft.engine.gradle.PomUtils
+import org.kireibpm.engine.gradle.PomUtils
 
 plugins {
     id "java-library"

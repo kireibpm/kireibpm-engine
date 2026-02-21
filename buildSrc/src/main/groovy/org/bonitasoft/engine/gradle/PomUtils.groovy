@@ -1,4 +1,4 @@
-package org.bonitasoft.engine.gradle
+package org.kireibpm.engine.gradle
 
 
 import org.gradle.api.publish.maven.MavenPom
@@ -13,23 +13,23 @@ class PomUtils {
 
     static void pomCommunityPublication(MavenPom pom) {
         pom.with {
-            url = 'https://community.bonitasoft.com/'
+            url = 'https://kireibpm.org/'
             organization {
-                name = 'Bonitasoft S.A.'
-                url = 'https://community.bonitasoft.com/'
+                name = 'KireiBPM'
+                url = 'https://kireibpm.org/'
             }
             developers {
                 developer {
-                    id = "bonita-engine-team"
-                    name = "The Bonita Engine Development Team"
-                    organization = "Bonitasoft S.A."
-                    organizationUrl = "http://community.bonitasoft.com/"
+                    id = "kireibpm"
+                    name = "KireiBPM"
+                    organization = "KireiBPM"
+                    organizationUrl = "https://kireibpm.org/"
                 }
             }
             scm {
-                connection = "scm:git:http://github.com/bonitasoft/bonita-engine.git"
-                developerConnection = "scm:git:git@github.com:bonitasoft/bonita-engine.git"
-                url = "http://github.com/bonitasoft/bonita-engine"
+                connection = "scm:git:https://github.com/kireibpm/kireibpm-engine.git"
+                developerConnection = "scm:git:ssh://git@github.com/kireibpm/kireibpm-engine.git"
+                url = "https://github.com/kireibpm/kireibpm-engine"
             }
             licenses {
                 license {

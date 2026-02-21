@@ -1,4 +1,4 @@
-package org.bonitasoft.engine.gradle
+package org.kireibpm.engine.gradle
 
 import groovy.transform.EqualsAndHashCode
 import groovy.transform.ToString

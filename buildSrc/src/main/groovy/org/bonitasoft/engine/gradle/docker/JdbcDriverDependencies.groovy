@@ -12,7 +12,7 @@
  * Floor, Boston, MA 02110-1301, USA.
  **/
 
-package org.bonitasoft.engine.gradle.docker
+package org.kireibpm.engine.gradle.docker
 
 class JdbcDriverDependencies {
 

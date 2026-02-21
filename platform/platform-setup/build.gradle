@@ -1,5 +1,5 @@
+import org.kireibpm.engine.gradle.PomUtils
 import org.apache.tools.ant.filters.ReplaceTokens
-import org.bonitasoft.engine.gradle.PomUtils
 
 plugins {
     id 'distribution'

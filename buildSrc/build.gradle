@@ -21,20 +21,20 @@ gradlePlugin {
     plugins {
         bonitaShade {
             id = "bonita-shade"
-            implementationClass = "org.bonitasoft.engine.gradle.ShadePlugin"
+            implementationClass = "org.kireibpm.engine.gradle.ShadePlugin"
         }
         bonitaTests {
             // Add this plugin to every module that has *IT.java (and only those modules):
             id = "bonita-tests"
-            implementationClass = "org.bonitasoft.engine.gradle.TestsPlugin"
+            implementationClass = "org.kireibpm.engine.gradle.TestsPlugin"
         }
         bonitaHttpTests {
             id = "bonita-http-test"
-            implementationClass = "org.bonitasoft.engine.gradle.HttpTestPlugin"
+            implementationClass = "org.kireibpm.engine.gradle.HttpTestPlugin"
         }
         bonitaDatabaseTest {
             id = "bonita-docker-database"
-            implementationClass = "org.bonitasoft.engine.gradle.docker.DockerDatabasePlugin"
+            implementationClass = "org.kireibpm.engine.gradle.docker.DockerDatabasePlugin"
         }
     }
 }
