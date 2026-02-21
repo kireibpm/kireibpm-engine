@@ -68,12 +68,12 @@ public class DefaultLivingApplicationImporterTest {
     private static final String DEFAULT_APP_3_TOKEN = "default_app_3";
 
     private static final Map<String, String> TEST_PAGES = Map.of(
-            DEFAULT_LAYOUT_NAME, "/org/bonitasoft/web/page/bonita-default-layout.zip",
-            HTML_EXAMPLE_PAGE_NAME, "/org/bonitasoft/web/page/bonita-html-page-example.zip",
-            GROOVY_EXAMPLE_PAGE_NAME, "/org/bonitasoft/web/page/bonita-groovy-page-example.zip",
-            HOME_PAGE_NAME, "/org/bonitasoft/web/page/bonita-home-page.zip",
-            TENANT_STATUS_BONITA_PAGE_NAME, "/org/bonitasoft/web/page/page-tenant-status.zip",
-            DEFAULT_THEME_NAME, "/org/bonitasoft/web/page/bonita-theme.zip");
+            DEFAULT_LAYOUT_NAME, "/org/kireibpm/web/page/bonita-default-layout.zip",
+            HTML_EXAMPLE_PAGE_NAME, "/org/kireibpm/web/page/bonita-html-page-example.zip",
+            GROOVY_EXAMPLE_PAGE_NAME, "/org/kireibpm/web/page/bonita-groovy-page-example.zip",
+            HOME_PAGE_NAME, "/org/kireibpm/web/page/bonita-home-page.zip",
+            TENANT_STATUS_BONITA_PAGE_NAME, "/org/kireibpm/web/page/page-tenant-status.zip",
+            DEFAULT_THEME_NAME, "/org/kireibpm/web/page/bonita-theme.zip");
 
     @Mock
     private ReadPersistenceService readPersistenceService;

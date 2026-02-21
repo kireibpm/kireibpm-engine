@@ -38,11 +38,11 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class MandatoryLivingApplicationImporter extends LivingApplicationImporter implements TenantLifecycleService {
 
-    private static final String NON_EDITABLE_NON_REMOVABLE_PAGES_PATH = "org/bonitasoft/web/page/final";
+    private static final String NON_EDITABLE_NON_REMOVABLE_PAGES_PATH = "org/kireibpm/web/page/final";
 
-    private static final String EDITABLE_NON_REMOVABLE_PAGES_PATH = "org/bonitasoft/web/page/editonly";
+    private static final String EDITABLE_NON_REMOVABLE_PAGES_PATH = "org/kireibpm/web/page/editonly";
 
-    private static final String PROVIDED_FINAL_APPLICATIONS_PATH = "org/bonitasoft/web/application/final";
+    private static final String PROVIDED_FINAL_APPLICATIONS_PATH = "org/kireibpm/web/application/final";
 
     private final DefaultLivingApplicationImporter defaultLivingApplicationImporter;
 

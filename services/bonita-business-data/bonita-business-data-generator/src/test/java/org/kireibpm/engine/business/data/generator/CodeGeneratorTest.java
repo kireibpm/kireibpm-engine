@@ -240,7 +240,7 @@ public class CodeGeneratorTest {
         final File destDir = createTempDirectory("generatedPojo");
         try {
             codeGenerator.generate(destDir);
-            final File rootFolder = new File(destDir, "org" + File.separatorChar + "bonitasoft");
+            final File rootFolder = new File(destDir, "org" + File.separatorChar + "kireibpm");
             assertThat(rootFolder.listFiles()).isNotEmpty().contains(new File(rootFolder, "Entity.java"));
         } finally {
             FileUtils.deleteQuietly(destDir);
@@ -277,7 +277,7 @@ public class CodeGeneratorTest {
         final File tempDirectory = createTempDirectory("generatedPojo");
         try {
             codeGenerator.generate(tempDirectory);
-            final File rootFolder = new File(tempDirectory, "org" + File.separatorChar + "bonitasoft");
+            final File rootFolder = new File(tempDirectory, "org" + File.separatorChar + "kireibpm");
             assertThat(rootFolder.listFiles()).isNotEmpty().contains(new File(rootFolder, "Demo.java"));
         } finally {
             FileUtils.deleteQuietly(tempDirectory);

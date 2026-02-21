@@ -64,11 +64,29 @@ public class ResourcesLoader {
 
     //@VisibleForTesting
     static String packageOf(final String javaFile, String originalPackage) {
-        String firstChar = StringUtils.substringBefore(originalPackage, ".");
-        String className = javaFile.substring(javaFile.indexOf(firstChar));
-        if (className.indexOf("!") != -1) {//support osgi classpath url
-            className = className.substring(className.indexOf("!") + 2, className.length());
+        final String packagePath = originalPackage.replace(".", "/");
+
+        String path = javaFile;
+
+        final int osgiSeparatorIndex = path.indexOf("!/");
+        if (osgiSeparatorIndex != -1) {
+            path = path.substring(osgiSeparatorIndex + 2);
+        } else {
+            final int protocolSeparatorIndex = path.indexOf(":/");
+            if (protocolSeparatorIndex != -1) {
+                path = path.substring(protocolSeparatorIndex + 2);
+            }
         }
-        return className.substring(0, className.lastIndexOf("/"));
+
+        int packageIndex = path.indexOf("/" + packagePath);
+        if (packageIndex == -1) {
+            packageIndex = path.indexOf(packagePath);
+        }
+        if (packageIndex != -1) {
+            path = path.substring(packageIndex);
+        }
+
+        path = StringUtils.removeStart(path, "/");
+        return path.substring(0, path.lastIndexOf("/"));
     }
 }

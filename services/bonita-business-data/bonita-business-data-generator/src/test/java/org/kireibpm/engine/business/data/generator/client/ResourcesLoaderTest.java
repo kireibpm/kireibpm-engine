@@ -30,8 +30,8 @@ public class ResourcesLoaderTest {
 
         new ResourcesLoader().copyJavaFilesToDirectory(packageName, directory);
 
-        assertThat(new File(directory, "org/bonitasoft/engine/package/Test.java")).exists();
-        assertThat(new File(directory, "org/bonitasoft/engine/package/subfolder/Other.java")).exists();
+        assertThat(new File(directory, "org/kireibpm/engine/package/Test.java")).exists();
+        assertThat(new File(directory, "org/kireibpm/engine/package/subfolder/Other.java")).exists();
         FileUtils.deleteDirectory(directory);
     }
 

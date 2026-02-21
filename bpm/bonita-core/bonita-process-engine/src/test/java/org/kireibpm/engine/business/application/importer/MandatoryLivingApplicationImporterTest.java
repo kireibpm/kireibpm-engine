@@ -64,8 +64,8 @@ public class MandatoryLivingApplicationImporterTest {
     private static final String DEFAULT_APP_2_TOKEN = "default_app_2";
 
     private static final Map<String, String> TEST_PAGES = Map.of(
-            HTML_EXAMPLE_EDITONLY_PAGE_NAME, "/org/bonitasoft/web/page/editonly/" + HTML_EXAMPLE_EDITONLY_ZIP_NAME,
-            HTML_EXAMPLE_FINAL_PAGE_NAME, "/org/bonitasoft/web/page/final/" + HTML_EXAMPLE_FINAL_ZIP_NAME);
+            HTML_EXAMPLE_EDITONLY_PAGE_NAME, "/org/kireibpm/web/page/editonly/" + HTML_EXAMPLE_EDITONLY_ZIP_NAME,
+            HTML_EXAMPLE_FINAL_PAGE_NAME, "/org/kireibpm/web/page/final/" + HTML_EXAMPLE_FINAL_ZIP_NAME);
 
     @Mock
     private Recorder recorder;

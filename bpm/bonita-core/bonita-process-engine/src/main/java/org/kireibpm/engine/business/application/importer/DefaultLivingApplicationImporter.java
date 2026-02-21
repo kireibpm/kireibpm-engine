@@ -36,9 +36,9 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class DefaultLivingApplicationImporter extends LivingApplicationImporter {
 
-    private static final String EDITABLE_REMOVABLE_PAGES_PATH = "org/bonitasoft/web/page";
+    private static final String EDITABLE_REMOVABLE_PAGES_PATH = "org/kireibpm/web/page";
 
-    private static final String PROVIDED_REMOVABLE_APPLICATIONS_PATH = "org/bonitasoft/web/application";
+    private static final String PROVIDED_REMOVABLE_APPLICATIONS_PATH = "org/kireibpm/web/application";
 
     /** Boolean used to import provided removable pages if there are missing (mostly when it is a first install) */
     @Setter

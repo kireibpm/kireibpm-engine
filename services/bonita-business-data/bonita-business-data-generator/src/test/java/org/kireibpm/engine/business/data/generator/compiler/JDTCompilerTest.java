@@ -69,13 +69,13 @@ public class JDTCompilerTest {
     @Test
     public void should_compile_files_in_output_directory() throws Exception {
         File srcDir = temporaryFolder.newFolder();
-        writeTestSrcDir(srcDir, "org", "bonitasoft", "CompilableOne.java");
-        writeTestSrcDir(srcDir, "org", "bonitasoft", "CompilableTwo.java");
+        writeTestSrcDir(srcDir, "org", "kireibpm", "CompilableOne.java");
+        writeTestSrcDir(srcDir, "org", "kireibpm", "CompilableTwo.java");
 
         jdtCompiler.compile(srcDir, outputDirectory, currentThread().getContextClassLoader());
 
-        assertThat(new File(outputDirectory, "org/bonitasoft/CompilableOne.class")).exists();
-        assertThat(new File(outputDirectory, "org/bonitasoft/CompilableTwo.class")).exists();
+        assertThat(new File(outputDirectory, "org/kireibpm/CompilableOne.class")).exists();
+        assertThat(new File(outputDirectory, "org/kireibpm/CompilableTwo.class")).exists();
 
         try (URLClassLoader urlClassLoader = new URLClassLoader(new URL[] { outputDirectory.toURI().toURL() },
                 currentThread().getContextClassLoader())) {
@@ -119,11 +119,11 @@ public class JDTCompilerTest {
     @Test
     public void should_compile_class_with_lowercase_name() throws Exception {
         File srcDir = temporaryFolder.newFolder();
-        writeTestSrcDir(srcDir, "org", "bonitasoft", "employee.java");
+        writeTestSrcDir(srcDir, "org", "kireibpm", "employee.java");
 
         jdtCompiler.compile(srcDir, outputDirectory, currentThread().getContextClassLoader());
 
-        assertThat(new File(outputDirectory, "org/bonitasoft/employee.class")).exists();
+        assertThat(new File(outputDirectory, "org/kireibpm/employee.class")).exists();
 
         try (URLClassLoader urlClassLoader = new URLClassLoader(new URL[] { outputDirectory.toURI().toURL() },
                 currentThread().getContextClassLoader())) {

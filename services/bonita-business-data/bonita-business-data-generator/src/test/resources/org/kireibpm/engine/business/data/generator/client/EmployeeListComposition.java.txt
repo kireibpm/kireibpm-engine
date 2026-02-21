@@ -13,9 +13,9 @@ import javax.persistence.OrderColumn;
 import javax.persistence.Table;
 import javax.persistence.Version;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.kireibpm.engine.bdm.lazy.LazyLoaded;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Parameter;
+import org.kireibpm.engine.bdm.lazy.LazyLoaded;
 
 
 /**
