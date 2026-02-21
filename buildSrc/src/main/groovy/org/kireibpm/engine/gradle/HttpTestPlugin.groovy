@@ -29,7 +29,7 @@ class HttpTestPlugin implements Plugin<Project> {
                 httpIntegrationTests.configure { include("**/*IT.class") }
             }
             // So that TestEngine start in HTTP instead of local:
-            httpIntegrationTests.configure { jvmArgs("-Dorg.bonitasoft.engine.access.mode=http") }
+            httpIntegrationTests.configure { jvmArgs("-Dorg.kireibpm.engine.access.mode=http") }
 
             // Add HTTP server dependencies only for this task:
             project.configurations {

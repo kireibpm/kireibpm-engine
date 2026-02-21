@@ -32,7 +32,7 @@ import javax.persistence.UniqueConstraint;
 import javax.persistence.Version;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.bonitasoft.engine.bdm.lazy.LazyLoaded;
+import org.kireibpm.engine.bdm.lazy.LazyLoaded;
 import org.hibernate.annotations.Index;
 
 /**
@@ -60,7 +60,7 @@ import org.hibernate.annotations.Index;
         @NamedQuery(name = "Employee.findByFirstNameFetchAddresses", query = "SELECT e FROM Employee e INNER JOIN FETCH e.addresses WHERE e.firstName =:firstName ORDER BY e.lastName"),
         @NamedQuery(name = "Employee.countEmployee", query = "SELECT COUNT(e) FROM Employee e")
 })
-public class EmployeeForTesting implements org.bonitasoft.engine.bdm.Entity {
+public class EmployeeForTesting implements org.kireibpm.engine.bdm.Entity {
 
     private static final long serialVersionUID = 6685785209798954931L;
     @Id

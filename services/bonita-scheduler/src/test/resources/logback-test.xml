@@ -14,12 +14,12 @@
 		<appender-ref ref="STDOUT" />
 	</root>
 	<!-- Show events of synchro repository -->
-	<!-- <logger name="org.bonitasoft.engine.test.synchro.SynchroRepository" level="DEBUG" /> -->
+	<!-- <logger name="org.kireibpm.engine.test.synchro.SynchroRepository" level="DEBUG" /> -->
 	<!-- Show stack traces when there is error on jobs -->
-	<!-- <logger name="org.bonitasoft.engine.scheduler.impl.JobWrapper" level="DEBUG" /> -->
+	<!-- <logger name="org.kireibpm.engine.scheduler.impl.JobWrapper" level="DEBUG" /> -->
 	<!-- Show lock acquire/release -->
-<!-- 	<logger name="org.bonitasoft.engine.lock.impl.MemoryLockService" level="TRACE" /> -->
-<!-- 	<logger naorg.bonitasoft.engine.execution.work.InSessionBonitaWorkWork" level="DEBUG" /> -->
+<!-- 	<logger name="org.kireibpm.engine.lock.impl.MemoryLockService" level="TRACE" /> -->
+<!-- 	<logger naorg.kireibpm.engine.execution.work.InSessionBonitaWorkWork" level="DEBUG" /> -->
 
 
 	<!-- Quartz log for job lifecycle -->
@@ -40,7 +40,7 @@
 		</encoder>
 	</appender>
 
-	<logger name="org.bonitasoft.engine.scheduler.impl.FileJobListener" level="INFO">
+	<logger name="org.kireibpm.engine.scheduler.impl.FileJobListener" level="INFO">
 		<appender-ref ref="FILE" />
 	</logger> -->
 	

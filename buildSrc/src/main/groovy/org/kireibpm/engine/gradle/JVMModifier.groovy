@@ -14,7 +14,7 @@ class JVMModifier {
     public static final String TEST_JVM_VERSION = "test.jvm.version"
 
     static void setJvmArgs(Project project, TaskProvider<Test> task) {
-        ArrayList<String> jvmArgs = ["-Dorg.bonitasoft.h2.database.dir=./build/h2databasedir"]
+        ArrayList<String> jvmArgs = ["-Dorg.kireibpm.h2.database.dir=./build/h2databasedir"]
         def property = project.property('org.gradle.jvmargs')
         if (property) {
             jvmArgs.addAll property.toString().split(" ")

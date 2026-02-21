@@ -19,7 +19,7 @@ import javax.persistence.Id;
 import javax.persistence.Version;
 
 @Entity
-public class Employee implements org.bonitasoft.engine.bdm.Entity {
+public class Employee implements org.kireibpm.engine.bdm.Entity {
 
     private static final long serialVersionUID = -506130279298072307L;
 

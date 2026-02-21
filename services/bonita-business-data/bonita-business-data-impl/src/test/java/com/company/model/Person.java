@@ -50,7 +50,7 @@ import javax.persistence.Version;
         @NamedQuery(name = "Person.query1", query = "SELECT p \nFROM Person p \nWHERE p.hasMobile = :hasMobile\nORDER BY p.persistenceId ASC"),
         @NamedQuery(name = "Person.findByRange", query = "SELECT p \nFROM Person p \nWHERE p.birthday >= :date1 AND p.birthday <= :date2\nORDER BY p.persistenceId ASC")
 })
-public class Person implements org.bonitasoft.engine.bdm.Entity {
+public class Person implements org.kireibpm.engine.bdm.Entity {
 
     @Id
     @GeneratedValue

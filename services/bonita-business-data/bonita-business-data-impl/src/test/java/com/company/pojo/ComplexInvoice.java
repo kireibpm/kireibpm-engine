@@ -22,7 +22,7 @@ import javax.persistence.Lob;
 import javax.persistence.Version;
 
 @Entity
-public class ComplexInvoice implements org.bonitasoft.engine.bdm.Entity {
+public class ComplexInvoice implements org.kireibpm.engine.bdm.Entity {
 
     private static final long serialVersionUID = -230L;
 

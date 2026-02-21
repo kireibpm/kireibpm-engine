@@ -23,7 +23,7 @@
               user="sa"
               password=""
               loginTimeout="0"
-              url="jdbc:h2:file:${org.bonitasoft.h2.database.dir}/bonita_journal;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
+              url="jdbc:h2:file:${org.kireibpm.h2.database.dir}/bonita_journal;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
 
     <Resource
             name="bonitaDS"
@@ -56,7 +56,7 @@
               username="sa"
               password=""
               driverClassName="org.h2.Driver"
-              url="jdbc:h2:file:${org.bonitasoft.h2.database.dir}/bonita_journal;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
+              url="jdbc:h2:file:${org.kireibpm.h2.database.dir}/bonita_journal;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
 
     <!-- Postgresql Example -->
     <!--
@@ -175,7 +175,7 @@
               user="sa"
               password=""
               loginTimeout="0"
-              url="jdbc:h2:file:${org.bonitasoft.h2.database.dir}/business_data;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
+              url="jdbc:h2:file:${org.kireibpm.h2.database.dir}/business_data;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
 
     <Resource
             name="BusinessDataDS"
@@ -208,7 +208,7 @@
               username="sa"
               password=""
               driverClassName="org.h2.Driver"
-              url="jdbc:h2:file:${org.bonitasoft.h2.database.dir}/business_data;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
+              url="jdbc:h2:file:${org.kireibpm.h2.database.dir}/business_data;DB_CLOSE_ON_EXIT=FALSE;IGNORECASE=TRUE;AUTO_SERVER=TRUE;" />
 
     <!-- Postgresql Example -->
     <!--

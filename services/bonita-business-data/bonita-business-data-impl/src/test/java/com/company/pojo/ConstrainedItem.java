@@ -23,7 +23,7 @@ import javax.persistence.Version;
 
 @Entity
 @Table(uniqueConstraints = @javax.persistence.UniqueConstraint(columnNames = { "bonito", "string" }))
-public class ConstrainedItem implements org.bonitasoft.engine.bdm.Entity {
+public class ConstrainedItem implements org.kireibpm.engine.bdm.Entity {
 
     private static final long serialVersionUID = -230L;
 

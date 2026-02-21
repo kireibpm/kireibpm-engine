@@ -14,9 +14,9 @@
 
     <context:property-placeholder />
 
-    <bean class="org.bonitasoft.engine.EngineConfiguration" />
+    <bean class="org.kireibpm.engine.EngineConfiguration" />
 
-    <bean id="synchroService" class="org.bonitasoft.engine.synchro.SynchroServiceImpl">
+    <bean id="synchroService" class="org.kireibpm.engine.synchro.SynchroServiceImpl">
         <constructor-arg name="initialCapacity" value="${bonita.platform.synchro.initialcapacity}" />
     </bean>
 
@@ -26,14 +26,14 @@
                 <prop key="org.quartz.scheduler.skipUpdateCheck">${org.quartz.scheduler.skipUpdateCheck:true}</prop>
                 <prop key="org.quartz.threadPool.class">org.quartz.simpl.SimpleThreadPool</prop>
                 <prop key="org.quartz.threadPool.threadCount">${bonita.platform.scheduler.quartz.threadpool.size}</prop>
-                <prop key="org.quartz.jobStore.class">org.bonitasoft.engine.scheduler.impl.BonitaJobStoreCMT</prop>
+                <prop key="org.quartz.jobStore.class">org.kireibpm.engine.scheduler.impl.BonitaJobStoreCMT</prop>
                 <prop key="org.quartz.jobStore.driverDelegateClass">${${db.vendor}.quartz.connection.jobstoredriver}</prop>
                 <prop key="org.quartz.jobStore.dataSource">managedDS</prop>
                 <prop key="org.quartz.jobStore.useProperties">true</prop>
                 <prop key="org.quartz.jobStore.nonManagedTXDataSource">notManagedDS</prop>
-                <prop key="org.quartz.dataSource.managedDS.connectionProvider.class">org.bonitasoft.engine.platform.configuration.datasource.QuartzConnectionProvider</prop>
+                <prop key="org.quartz.dataSource.managedDS.connectionProvider.class">org.kireibpm.engine.platform.configuration.datasource.QuartzConnectionProvider</prop>
                 <prop key="org.quartz.dataSource.managedDS.xaDataSource">true</prop>
-                <prop key="org.quartz.dataSource.notManagedDS.connectionProvider.class">org.bonitasoft.engine.platform.configuration.datasource.QuartzConnectionProvider</prop>
+                <prop key="org.quartz.dataSource.notManagedDS.connectionProvider.class">org.kireibpm.engine.platform.configuration.datasource.QuartzConnectionProvider</prop>
                 <prop key="org.quartz.dataSource.notManagedDS.xaDataSource">false</prop>
                 <prop key="org.quartz.jobStore.dontSetAutoCommitFalse">true</prop>
                 <prop key="org.quartz.scheduler.wrapJobExecutionInUserTransaction">true</prop>
@@ -50,18 +50,18 @@
         </property>
     </bean>
 
-    <bean id="schedulerExecutor" class="org.bonitasoft.engine.scheduler.impl.QuartzSchedulerExecutor" autowire="byType">
+    <bean id="schedulerExecutor" class="org.kireibpm.engine.scheduler.impl.QuartzSchedulerExecutor" autowire="byType">
         <constructor-arg name="transactionService" ref="transactionService" />
         <constructor-arg name="useOptimization" value="true" />
     </bean>
 
-    <bean id="jobService" class="org.bonitasoft.engine.scheduler.impl.JobServiceImpl">
+    <bean id="jobService" class="org.kireibpm.engine.scheduler.impl.JobServiceImpl">
         <constructor-arg name="eventService" ref="platformEventService" />
         <constructor-arg name="recorder" ref="tenantRecorderSyncForPlatform" />
         <constructor-arg name="readPersistenceService" ref="persistenceService" />
     </bean>
 
-    <bean id="scheduler" class="org.bonitasoft.engine.scheduler.impl.SchedulerServiceImpl">
+    <bean id="scheduler" class="org.kireibpm.engine.scheduler.impl.SchedulerServiceImpl">
         <constructor-arg name="schedulerExecutor" ref="schedulerExecutor" />
         <constructor-arg name="jobService" ref="jobService" />
         <constructor-arg name="eventService" ref="platformEventService" />
@@ -70,54 +70,54 @@
         <constructor-arg name="persistenceService" ref="persistenceService" />
     </bean>
 
-    <bean id="servicesResolver" class="org.bonitasoft.engine.service.ServicesResolver">
+    <bean id="servicesResolver" class="org.kireibpm.engine.service.ServicesResolver">
         <constructor-arg name="servicesLookup" ref="servicesLookup" />
     </bean>
 
-    <bean id="servicesLookup" class="org.bonitasoft.engine.service.ProcessEngineServicesResolver" />
+    <bean id="servicesLookup" class="org.kireibpm.engine.service.ProcessEngineServicesResolver" />
 
-    <bean id="platformLoginService" class="org.bonitasoft.engine.core.platform.login.impl.PlatformLoginServiceImpl">
+    <bean id="platformLoginService" class="org.kireibpm.engine.core.platform.login.impl.PlatformLoginServiceImpl">
         <constructor-arg name="platformAuthenticationService" ref="platformAuthenticationService" />
     </bean>
 
-    <bean id="platformCommandService" class="org.bonitasoft.engine.platform.command.impl.PlatformCommandServiceImpl">
+    <bean id="platformCommandService" class="org.kireibpm.engine.platform.command.impl.PlatformCommandServiceImpl">
         <constructor-arg name="platformPersistenceService" ref="persistenceService" />
     </bean>
 
-    <bean id="platformAuthenticationService" class="org.bonitasoft.engine.service.impl.PlatformAuthenticationChecker" />
+    <bean id="platformAuthenticationService" class="org.kireibpm.engine.service.impl.PlatformAuthenticationChecker" />
 
 
-    <bean id="platformRetriever" class="org.bonitasoft.engine.platform.impl.PlatformRetrieverImpl">
+    <bean id="platformRetriever" class="org.kireibpm.engine.platform.impl.PlatformRetrieverImpl">
         <constructor-arg name="platformPersistenceService" ref="persistenceService" />
     </bean>
 
-    <bean id="platformService" class="org.bonitasoft.engine.platform.impl.PlatformServiceImpl">
+    <bean id="platformService" class="org.kireibpm.engine.platform.impl.PlatformServiceImpl">
         <constructor-arg ref="persistenceService" />
         <constructor-arg name="platformRetriever" ref="platformRetriever" />
         <constructor-arg ref="platformProperties" />
         <constructor-arg name="recorder" ref="platformRecorderSync" />
     </bean>
 
-    <bean id="platformProperties" class="org.bonitasoft.engine.platform.model.impl.SPlatformPropertiesImpl" />
+    <bean id="platformProperties" class="org.kireibpm.engine.platform.model.impl.SPlatformPropertiesImpl" />
 
-    <bean id="jdbcJobListener" class="org.bonitasoft.engine.scheduler.impl.JDBCJobListener">
+    <bean id="jdbcJobListener" class="org.kireibpm.engine.scheduler.impl.JDBCJobListener">
         <constructor-arg name="jobService" ref="jobService" />
         <constructor-arg name="schedulerService" ref="scheduler" />
     </bean>
 
-    <bean id="monitoringJobListener" class="org.bonitasoft.engine.scheduler.impl.MonitoringJobListener">
+    <bean id="monitoringJobListener" class="org.kireibpm.engine.scheduler.impl.MonitoringJobListener">
         <constructor-arg name="meterRegistry" ref="meterRegistry" />
     </bean>
 
-    <bean id="schedulerServiceRestartHandler" class="org.bonitasoft.engine.handler.SchedulerServiceRestartHandler">
+    <bean id="schedulerServiceRestartHandler" class="org.kireibpm.engine.handler.SchedulerServiceRestartHandler">
         <constructor-arg name="schedulerService" ref="scheduler" />
         <constructor-arg name="userTransactionService" ref="transactionService" />
     </bean>
 
-    <bean id="incidentService" class="org.bonitasoft.engine.incident.IncidentServiceImpl">
+    <bean id="incidentService" class="org.kireibpm.engine.incident.IncidentServiceImpl">
         <constructor-arg name="handlers">
             <list>
-                <bean class="org.bonitasoft.engine.incident.FileLoggerIncidentHandler" />
+                <bean class="org.kireibpm.engine.incident.FileLoggerIncidentHandler" />
             </list>
         </constructor-arg>
     </bean>
@@ -134,11 +134,11 @@
         <property name="jndiName" value="${transaction.manager}" />
     </bean>
 
-    <bean id="platformDependencyService" class="org.bonitasoft.engine.dependency.impl.PlatformDependencyService">
+    <bean id="platformDependencyService" class="org.kireibpm.engine.dependency.impl.PlatformDependencyService">
         <constructor-arg name="platformPersistenceService" ref="persistenceService" />
     </bean>
 
-    <bean id="defaultCacheConfiguration" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="defaultCacheConfiguration" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="DEFAULT_PLATFORM" />
         <property name="maxElementsInMemory" value="${bonita.platform.cache.default.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.platform.cache.default.inMemoryOnly}" />
@@ -151,7 +151,7 @@
         <property name="readIntensive" value="${bonita.platform.cache.default.readIntensive}" />
     </bean>
 
-    <bean id="synchroServiceCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="synchroServiceCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="SYNCHRO_SERVICE_CACHE" />
         <property name="maxElementsInMemory" value="${bonita.platform.cache.synchro.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.platform.cache.synchro.inMemoryOnly}" />
@@ -164,7 +164,7 @@
         <property name="readIntensive" value="${bonita.platform.cache.synchro.readIntensive}" />
     </bean>
 
-    <bean id="configFilesCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="configFilesCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="CONFIGURATION_FILES_CACHE" />
         <property name="maxElementsInMemory" value="${bonita.platform.cache.configfiles.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.platform.cache.configfiles.inMemoryOnly}" />
@@ -177,479 +177,479 @@
         <property name="readIntensive" value="${bonita.platform.cache.configfiles.readIntensive}" />
     </bean>
 
-    <bean id="bonitaTaskExecutor" class="org.bonitasoft.engine.service.BonitaTaskExecutor" />
+    <bean id="bonitaTaskExecutor" class="org.kireibpm.engine.service.BonitaTaskExecutor" />
 
-    <bean id="platformRecorderSync" class="org.bonitasoft.engine.recorder.impl.RecorderImpl">
+    <bean id="platformRecorderSync" class="org.kireibpm.engine.recorder.impl.RecorderImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="eventService" ref="platformEventService" />
     </bean>
 
-    <bean id="tenantRecorderSyncForPlatform" class="org.bonitasoft.engine.recorder.impl.RecorderImpl">
+    <bean id="tenantRecorderSyncForPlatform" class="org.kireibpm.engine.recorder.impl.RecorderImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="eventService" ref="platformEventService" />
     </bean>
 
-    <bean id="sequenceMappingProvider" class="org.bonitasoft.engine.sequence.SequenceMappingProvider" autowire="byType" />
+    <bean id="sequenceMappingProvider" class="org.kireibpm.engine.sequence.SequenceMappingProvider" autowire="byType" />
 
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.platform.model.STenant" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.platform.model.STenant" />
         <constructor-arg name="sequenceId" value="1" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.1:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
 
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.dependency.model.SPlatformDependency" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.dependency.model.SPlatformDependency" />
         <constructor-arg name="sequenceId" value="2" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.2:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
 
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.dependency.model.SPlatformDependencyMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.dependency.model.SPlatformDependencyMapping" />
         <constructor-arg name="sequenceId" value="3" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.3:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
 
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.platform.command.model.SPlatformCommand" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.platform.command.model.SPlatformCommand" />
         <constructor-arg name="sequenceId" value="4" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.4:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.dependency.model.SDependency" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.dependency.model.SDependency" />
         <constructor-arg name="sequenceId" value="10" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.dependency.model.SDependencyMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.dependency.model.SDependencyMapping" />
         <constructor-arg name="sequenceId" value="11" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.11:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.model.SUser" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.model.SUser" />
         <constructor-arg name="sequenceId" value="20" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.model.SRole" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.model.SRole" />
         <constructor-arg name="sequenceId" value="21" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.21:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.model.SGroup" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.model.SGroup" />
         <constructor-arg name="sequenceId" value="22" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.22:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.model.SUserMembership" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.model.SUserMembership" />
         <constructor-arg name="sequenceId" value="23" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.23:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.model.SCustomUserInfoDefinition" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.model.SCustomUserInfoDefinition" />
         <constructor-arg name="sequenceId" value="24" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.24:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.model.SCustomUserInfoValue" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.model.SCustomUserInfoValue" />
         <constructor-arg name="sequenceId" value="25" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.25:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.model.SContactInfo" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.model.SContactInfo" />
         <constructor-arg name="sequenceId" value="26" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.26:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.identity.SIcon" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.identity.SIcon" />
         <constructor-arg name="sequenceId" value="27" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.27:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.queriablelogger.model.SQueriableLog" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.queriablelogger.model.SQueriableLog" />
         <constructor-arg name="sequenceId" value="30" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.30:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.queriablelogger.model.SQueriableLogParameter" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.queriablelogger.model.SQueriableLogParameter" />
         <constructor-arg name="sequenceId" value="31" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.31:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.scheduler.model.SJobDescriptor" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.scheduler.model.SJobDescriptor" />
         <constructor-arg name="sequenceId" value="70" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.70:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.scheduler.model.SJobParameter" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.scheduler.model.SJobParameter" />
         <constructor-arg name="sequenceId" value="71" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.71:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.scheduler.model.SJobLog" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.scheduler.model.SJobLog" />
         <constructor-arg name="sequenceId" value="72" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.72:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.command.model.SCommand" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.command.model.SCommand" />
         <constructor-arg name="sequenceId" value="90" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.90:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.profile.model.SProfile" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.profile.model.SProfile" />
         <constructor-arg name="sequenceId" value="9990" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.9990:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.profile.model.SProfileMember" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.profile.model.SProfileMember" />
         <constructor-arg name="sequenceId" value="9992" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.9992:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.actor.mapping.model.SActor" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.actor.mapping.model.SActor" />
         <constructor-arg name="sequenceId" value="10000" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10000:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.actor.mapping.model.SActorMember" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.actor.mapping.model.SActorMember" />
         <constructor-arg name="sequenceId" value="10001" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10001:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.instance.model.SProcessInstance" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.instance.model.SProcessInstance" />
         <constructor-arg name="sequenceId" value="10010" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10010:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.instance.model.SActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SAutomaticTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SCallActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SSubProcessActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SUserTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SHumanTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SReceiveTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SSendTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SManualTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SLoopActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SMultiInstanceActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SGatewayInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SStartEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SIntermediateCatchEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SBoundaryEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SIntermediateThrowEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SEndEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SAutomaticTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SCallActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SSubProcessActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SUserTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SHumanTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SReceiveTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SSendTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SManualTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SLoopActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SMultiInstanceActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SGatewayInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SStartEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SIntermediateCatchEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SBoundaryEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SIntermediateThrowEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SEndEventInstance</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10011" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10011:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.definition.model.SProcessDefinitionDeployInfo" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.definition.model.SProcessDefinitionDeployInfo" />
         <constructor-arg name="sequenceId" value="10012" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10012:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.definition.model.impl.SActorImpl" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.definition.model.impl.SActorImpl" />
         <constructor-arg name="sequenceId" value="10013" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10013:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.instance.model.SConnectorInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SConnectorInstanceWithFailureInfo</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SConnectorInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SConnectorInstanceWithFailureInfo</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10014" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10014:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.trigger.impl.SThrowMessageEventTriggerInstanceImpl</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.trigger.impl.SThrowSignalEventTriggerInstanceImpl</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.trigger.impl.SThrowErrorEventTriggerInstanceImpl</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.trigger.impl.SThrowMessageEventTriggerInstanceImpl</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.trigger.impl.SThrowSignalEventTriggerInstanceImpl</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.trigger.impl.SThrowErrorEventTriggerInstanceImpl</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10015" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10015:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingMessageEvent</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingSignalEvent</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingErrorEvent</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingMessageEvent</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingSignalEvent</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingErrorEvent</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10016" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10016:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.instance.model.event.handling.SMessageInstance" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.instance.model.event.handling.SMessageInstance" />
         <constructor-arg name="sequenceId" value="10017" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10017:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.instance.model.SPendingActivityMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.instance.model.SPendingActivityMapping" />
         <constructor-arg name="sequenceId" value="10018" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10018:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.data.instance.model.SDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SBooleanDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SIntegerDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SDoubleDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SFloatDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SShortTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SLongDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SDateDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SLongTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SXMLDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SXMLObjectDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SBlobDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SBooleanDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SIntegerDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SDoubleDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SFloatDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SShortTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SLongDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SDateDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SLongTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SXMLDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SXMLObjectDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SBlobDataInstance</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10020" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10020:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.category.model.SCategory" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.category.model.SCategory" />
         <constructor-arg name="sequenceId" value="10030" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10030:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.category.model.SProcessCategoryMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.category.model.SProcessCategoryMapping" />
         <constructor-arg name="sequenceId" value="10031" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10031:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.document.model.SDocumentMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.document.model.SDocumentMapping" />
         <constructor-arg name="sequenceId" value="10040" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10040:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.supervisor.mapping.model.SProcessSupervisor" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.supervisor.mapping.model.SProcessSupervisor" />
         <constructor-arg name="sequenceId" value="10050" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10050:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.comment.model.SHumanComment</value>
-                <value>org.bonitasoft.engine.core.process.comment.model.SSystemComment</value>
+                <value>org.kireibpm.engine.core.process.comment.model.SHumanComment</value>
+                <value>org.kireibpm.engine.core.process.comment.model.SSystemComment</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10060" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10060:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.external.identity.mapping.model.SExternalIdentityMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.external.identity.mapping.model.SExternalIdentityMapping" />
         <constructor-arg name="sequenceId" value="10070" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10070:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.comment.model.archive.SAComment" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.comment.model.archive.SAComment" />
         <constructor-arg name="sequenceId" value="10080" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.bonitasoft:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.document.model.SDocument</value>
-                <value>org.bonitasoft.engine.core.document.model.SLightDocument</value>
+                <value>org.kireibpm.engine.core.document.model.SDocument</value>
+                <value>org.kireibpm.engine.core.document.model.SLightDocument</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10090" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10090:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.page.SPageWithContent</value>
-                <value>org.bonitasoft.engine.page.SPage</value>
+                <value>org.kireibpm.engine.page.SPageWithContent</value>
+                <value>org.kireibpm.engine.page.SPage</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10120" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10120:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.parameter.SParameter</value>
+                <value>org.kireibpm.engine.parameter.SParameter</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10400" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10400:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.resources.SBARResource</value>
+                <value>org.kireibpm.engine.resources.SBARResource</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10500" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10500:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.resources.STenantResource</value>
+                <value>org.kireibpm.engine.resources.STenantResource</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10501" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10501:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.page.SPageMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.page.SPageMapping" />
         <constructor-arg name="sequenceId" value="10121" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10121:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.business.application.model.SApplication</value>
-                <value>org.bonitasoft.engine.business.application.model.SApplicationWithIcon</value>
+                <value>org.kireibpm.engine.business.application.model.SApplication</value>
+                <value>org.kireibpm.engine.business.application.model.SApplicationWithIcon</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10200" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10200:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.business.application.model.SApplicationPage" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.business.application.model.SApplicationPage" />
         <constructor-arg name="sequenceId" value="10201" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10201:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.business.application.model.SApplicationMenu" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.business.application.model.SApplicationMenu" />
         <constructor-arg name="sequenceId" value="10202" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10202:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.contract.data.STaskContractData</value>
-                <value>org.bonitasoft.engine.core.contract.data.SProcessContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.STaskContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.SProcessContractData</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10210" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10210:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.form.SFormMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.form.SFormMapping" />
         <constructor-arg name="sequenceId" value="10300" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10300:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.definition.model.SProcessDefinitionDesignContent" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.definition.model.SProcessDefinitionDesignContent" />
         <constructor-arg name="sequenceId" value="10310" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10310:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SProcessMultiRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SProcessSimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SFlowNodeSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SProcessMultiRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SProcessSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SFlowNodeSimpleRefBusinessDataInstance</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="10096" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.10096:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SAProcessMultiRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SAProcessSimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SAFlowNodeSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SAProcessMultiRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SAProcessSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SAFlowNodeSimpleRefBusinessDataInstance</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="20096" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20096:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.instance.model.archive.SAProcessInstance" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.instance.model.archive.SAProcessInstance" />
         <constructor-arg name="sequenceId" value="20010" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20010:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAFlowNodeInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAAutomaticTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SACallActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SASubProcessActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAUserTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAManualTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAHumanTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAReceiveTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SASendTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SALoopActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAMultiInstanceActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAStartEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAEndEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAGatewayInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAFlowNodeInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAAutomaticTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SACallActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SASubProcessActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAUserTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAManualTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAHumanTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAReceiveTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SASendTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SALoopActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAMultiInstanceActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAStartEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAEndEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAGatewayInstance</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="20011" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20011:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.process.instance.model.archive.SAConnectorInstance" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.process.instance.model.archive.SAConnectorInstance" />
         <constructor-arg name="sequenceId" value="20013" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20013:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SADataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SABooleanDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAIntegerDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SADoubleDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAFloatDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAShortTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SALongDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SADateDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SALongTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAXMLObjectDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SABlobDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAXMLDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SADataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SABooleanDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAIntegerDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SADoubleDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAFloatDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAShortTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SALongDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SADateDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SALongTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAXMLObjectDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SABlobDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAXMLDataInstance</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="20050" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20050:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
-        <constructor-arg name="className" value="org.bonitasoft.engine.core.document.model.archive.SADocumentMapping" />
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
+        <constructor-arg name="className" value="org.kireibpm.engine.core.document.model.archive.SADocumentMapping" />
         <constructor-arg name="sequenceId" value="20040" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20040:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.core.contract.data.SATaskContractData</value>
-                <value>org.bonitasoft.engine.core.contract.data.SAProcessContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.SATaskContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.SAProcessContractData</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="20210" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.20210:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
-    <bean class="org.bonitasoft.engine.sequence.SequenceMapping">
+    <bean class="org.kireibpm.engine.sequence.SequenceMapping">
         <constructor-arg name="classNames">
             <set>
-                <value>org.bonitasoft.engine.temporary.content.STemporaryContent</value>
+                <value>org.kireibpm.engine.temporary.content.STemporaryContent</value>
             </set>
         </constructor-arg>
         <constructor-arg name="sequenceId" value="5" />
         <constructor-arg name="rangeSize" value="${bonita.platform.sequence.5:${bonita.platform.sequence.defaultRangeSize}}" />
     </bean>
 
-    <bean name="sequenceManager" class="org.bonitasoft.engine.sequence.SequenceManagerImpl">
+    <bean name="sequenceManager" class="org.kireibpm.engine.sequence.SequenceManagerImpl">
         <constructor-arg name="sequenceMappingProvider" ref="sequenceMappingProvider" />
         <constructor-arg name="datasource" ref="bonitaNonXaDataSource" />
         <constructor-arg name="retries" value="${bonita.platform.sequence.retries}" />
@@ -658,12 +658,12 @@
     </bean>
 
 
-    <bean id="transactionService" class="org.bonitasoft.engine.transaction.JTATransactionServiceImpl" scope="singleton">
+    <bean id="transactionService" class="org.kireibpm.engine.transaction.JTATransactionServiceImpl" scope="singleton">
         <constructor-arg name="txManager" ref="transactionManager" />
     </bean>
 
 
-    <bean id="communityHbmResourcesProvider" class="org.bonitasoft.engine.persistence.HibernateResourcesProvider">
+    <bean id="communityHbmResourcesProvider" class="org.kireibpm.engine.persistence.HibernateResourcesProvider">
         <property name="resources">
             <set>
                 <!-- actor -->
@@ -729,301 +729,301 @@
         <property name="classAliasMappings">
             <map>
                 <!-- actor -->
-                <entry key="org.bonitasoft.engine.actor.mapping.model.SActor" value="actor" />
-                <entry key="org.bonitasoft.engine.actor.mapping.model.SActorMember" value="actormember" />
+                <entry key="org.kireibpm.engine.actor.mapping.model.SActor" value="actor" />
+                <entry key="org.kireibpm.engine.actor.mapping.model.SActorMember" value="actormember" />
                 <!-- supervisor -->
-                <entry key="org.bonitasoft.engine.supervisor.mapping.model.SProcessSupervisor" value="processsupervisor" />
+                <entry key="org.kireibpm.engine.supervisor.mapping.model.SProcessSupervisor" value="processsupervisor" />
                 <!-- scheduler -->
-                <entry key="org.bonitasoft.engine.scheduler.model.SJobDescriptor" value="jd" />
-                <entry key="org.bonitasoft.engine.scheduler.model.SJobParameter" value="jp" />
-                <entry key="org.bonitasoft.engine.scheduler.model.SJobLog" value="jl" />
+                <entry key="org.kireibpm.engine.scheduler.model.SJobDescriptor" value="jd" />
+                <entry key="org.kireibpm.engine.scheduler.model.SJobParameter" value="jp" />
+                <entry key="org.kireibpm.engine.scheduler.model.SJobLog" value="jl" />
                 <!-- profile -->
-                <entry key="org.bonitasoft.engine.profile.model.SProfile" value="profile" />
-                <entry key="org.bonitasoft.engine.profile.model.SProfileMember" value="pm" />
+                <entry key="org.kireibpm.engine.profile.model.SProfile" value="profile" />
+                <entry key="org.kireibpm.engine.profile.model.SProfileMember" value="pm" />
                 <!-- process instance -->
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SProcessInstance" value="p" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SActivityInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SFlowNodeInstance" value="f" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SGatewayInstance" value="g" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SConnectorInstance" value="c" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SConnectorInstanceWithFailureInfo" value="cfi" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.SStartEventInstance" value="e" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.SBoundaryEventInstance" value="e" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.SIntermediateCatchEventInstance" value="e" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.SIntermediateThrowEventInstance" value="e" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.SEndEventInstance" value="e" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.SEventInstance" value="e" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.SCatchEventInstance" value="e" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance" value="t" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance" value="t" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingEvent" value="s" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingMessageEvent" value="s" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingSignalEvent" value="s" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingErrorEvent" value="s" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.event.handling.SMessageInstance" value="m" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SPendingActivityMapping" value="mapping" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SActivityInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SAutomaticTaskInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SReceiveTaskInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SCallActivityInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SSubProcessActivityInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SUserTaskInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SHumanTaskInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SLoopActivityInstance" value="la" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SMultiInstanceActivityInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SUserTaskInstance" value="a" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.SUserTaskInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SProcessInstance" value="p" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SActivityInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SFlowNodeInstance" value="f" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SGatewayInstance" value="g" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SConnectorInstance" value="c" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SConnectorInstanceWithFailureInfo" value="cfi" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.SStartEventInstance" value="e" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.SBoundaryEventInstance" value="e" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.SIntermediateCatchEventInstance" value="e" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.SIntermediateThrowEventInstance" value="e" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.SEndEventInstance" value="e" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.SEventInstance" value="e" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.SCatchEventInstance" value="e" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance" value="t" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance" value="t" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingEvent" value="s" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingMessageEvent" value="s" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingSignalEvent" value="s" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingErrorEvent" value="s" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.event.handling.SMessageInstance" value="m" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SPendingActivityMapping" value="mapping" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SActivityInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SAutomaticTaskInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SReceiveTaskInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SCallActivityInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SSubProcessActivityInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SUserTaskInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SHumanTaskInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SLoopActivityInstance" value="la" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SMultiInstanceActivityInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SUserTaskInstance" value="a" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.SUserTaskInstance" value="a" />
                 <!-- archived process instance -->
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAProcessInstance" value="ap" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAFlowNodeInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAActivityInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAAutomaticTaskInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAReceiveTaskInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SASendTaskInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SACallActivityInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SASubProcessActivityInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAUserTaskInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAHumanTaskInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SALoopActivityInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAGatewayInstance" value="aa" />
-                <entry key="org.bonitasoft.engine.core.process.instance.model.archive.SAConnectorInstance" value="ac" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAProcessInstance" value="ap" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAFlowNodeInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAActivityInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAAutomaticTaskInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAReceiveTaskInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SASendTaskInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SACallActivityInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SASubProcessActivityInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAUserTaskInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAHumanTaskInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SALoopActivityInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAGatewayInstance" value="aa" />
+                <entry key="org.kireibpm.engine.core.process.instance.model.archive.SAConnectorInstance" value="ac" />
                 <!-- process definition -->
-                <entry key="org.bonitasoft.engine.core.process.definition.model.SProcessDefinitionDeployInfo" value="process_definition" />
-                <entry key="org.bonitasoft.engine.core.process.definition.model.SActor" value="actor" />
-                <entry key="org.bonitasoft.engine.actor.mapping.model.SActorMember" value="actormember" />
-                <entry key="org.bonitasoft.engine.identity.model.SUser" value="user" />
+                <entry key="org.kireibpm.engine.core.process.definition.model.SProcessDefinitionDeployInfo" value="process_definition" />
+                <entry key="org.kireibpm.engine.core.process.definition.model.SActor" value="actor" />
+                <entry key="org.kireibpm.engine.actor.mapping.model.SActorMember" value="actormember" />
+                <entry key="org.kireibpm.engine.identity.model.SUser" value="user" />
                 <!-- comment -->
-                <entry key="org.bonitasoft.engine.core.process.comment.model.SComment" value="comment" />
-                <entry key="org.bonitasoft.engine.core.process.comment.model.SHumanComment" value="comment" />
-                <entry key="org.bonitasoft.engine.core.process.comment.model.SSystemComment" value="comment" />
+                <entry key="org.kireibpm.engine.core.process.comment.model.SComment" value="comment" />
+                <entry key="org.kireibpm.engine.core.process.comment.model.SHumanComment" value="comment" />
+                <entry key="org.kireibpm.engine.core.process.comment.model.SSystemComment" value="comment" />
                 <!-- archived comment -->
-                <entry key="org.bonitasoft.engine.core.process.comment.model.archive.SAComment" value="saComment" />
+                <entry key="org.kireibpm.engine.core.process.comment.model.archive.SAComment" value="saComment" />
                 <!-- platform -->
-                <entry key="org.bonitasoft.engine.platform.model.SPlatform" value="platform" />
-                <entry key="org.bonitasoft.engine.platform.model.STenant" value="tenant" />
+                <entry key="org.kireibpm.engine.platform.model.SPlatform" value="platform" />
+                <entry key="org.kireibpm.engine.platform.model.STenant" value="tenant" />
                 <!-- platform command -->
-                <entry key="org.bonitasoft.engine.platform.command.model.SPlatformCommand" value="platformCommand" />
+                <entry key="org.kireibpm.engine.platform.command.model.SPlatformCommand" value="platformCommand" />
                 <!-- page -->
-                <entry key="org.bonitasoft.engine.page.SPage" value="page" />
-                <entry key="org.bonitasoft.engine.page.SPageWithContent" value="pagecontent" />
+                <entry key="org.kireibpm.engine.page.SPage" value="page" />
+                <entry key="org.kireibpm.engine.page.SPageWithContent" value="pagecontent" />
                 <!-- page -->
-                <entry key="org.bonitasoft.engine.parameter.SParameter" value="param" />
+                <entry key="org.kireibpm.engine.parameter.SParameter" value="param" />
                 <!-- queriable log -->
-                <entry key="org.bonitasoft.engine.queriablelogger.model.SQueriableLog" value="log" />
+                <entry key="org.kireibpm.engine.queriablelogger.model.SQueriableLog" value="log" />
                 <!-- identity -->
-                <entry key="org.bonitasoft.engine.identity.model.SUser" value="user" />
-                <entry key="org.bonitasoft.engine.identity.model.SRole" value="role" />
-                <entry key="org.bonitasoft.engine.identity.model.SGroup" value="group_" />
-                <entry key="org.bonitasoft.engine.identity.model.SCustomUserInfoDefinition" value="custom_usr_inf_def" />
-                <entry key="org.bonitasoft.engine.identity.model.SCustomUserInfoValue" value="custom_usr_inf_val" />
-                <entry key="org.bonitasoft.engine.identity.model.SUserMembership" value="user_membership" />
-                <entry key="org.bonitasoft.engine.identity.model.SContactInfo" value="contactinfo" />
-                <entry key="org.bonitasoft.engine.identity.SIcon" value="icon" />
+                <entry key="org.kireibpm.engine.identity.model.SUser" value="user" />
+                <entry key="org.kireibpm.engine.identity.model.SRole" value="role" />
+                <entry key="org.kireibpm.engine.identity.model.SGroup" value="group_" />
+                <entry key="org.kireibpm.engine.identity.model.SCustomUserInfoDefinition" value="custom_usr_inf_def" />
+                <entry key="org.kireibpm.engine.identity.model.SCustomUserInfoValue" value="custom_usr_inf_val" />
+                <entry key="org.kireibpm.engine.identity.model.SUserMembership" value="user_membership" />
+                <entry key="org.kireibpm.engine.identity.model.SContactInfo" value="contactinfo" />
+                <entry key="org.kireibpm.engine.identity.SIcon" value="icon" />
                 <!-- external identity -->
-                <entry key="org.bonitasoft.engine.external.identity.mapping.model.SExternalIdentityMapping" value="ext_ident_mapping" />
+                <entry key="org.kireibpm.engine.external.identity.mapping.model.SExternalIdentityMapping" value="ext_ident_mapping" />
                 <!-- document -->
-                <entry key="org.bonitasoft.engine.core.document.model.SDocument" value="doc" />
-                <entry key="org.bonitasoft.engine.core.document.model.SLightDocument" value="doc" />
-                <entry key="org.bonitasoft.engine.core.document.model.SDocumentMapping" value="docmapping" />
-                <entry key="org.bonitasoft.engine.core.document.model.SMappedDocument" value="mappeddoc" />
+                <entry key="org.kireibpm.engine.core.document.model.SDocument" value="doc" />
+                <entry key="org.kireibpm.engine.core.document.model.SLightDocument" value="doc" />
+                <entry key="org.kireibpm.engine.core.document.model.SDocumentMapping" value="docmapping" />
+                <entry key="org.kireibpm.engine.core.document.model.SMappedDocument" value="mappeddoc" />
                 <!-- archived document -->
-                <entry key="org.bonitasoft.engine.core.document.model.archive.SADocumentMapping" value="docmapping" />
-                <entry key="org.bonitasoft.engine.core.document.model.archive.SAMappedDocument" value="mappeddoc" />
+                <entry key="org.kireibpm.engine.core.document.model.archive.SADocumentMapping" value="docmapping" />
+                <entry key="org.kireibpm.engine.core.document.model.archive.SAMappedDocument" value="mappeddoc" />
                 <!-- platform dependency -->
-                <entry key="org.bonitasoft.engine.dependency.model.SPlatformDependency" value="pdependency" />
-                <entry key="org.bonitasoft.engine.dependency.model.SPlatformDependencyMapping" value="pdependencymapping" />
+                <entry key="org.kireibpm.engine.dependency.model.SPlatformDependency" value="pdependency" />
+                <entry key="org.kireibpm.engine.dependency.model.SPlatformDependencyMapping" value="pdependencymapping" />
                 <!-- dependency -->
-                <entry key="org.bonitasoft.engine.dependency.model.SDependency" value="dependency" />
-                <entry key="org.bonitasoft.engine.dependency.model.SDependencyMapping" value="dependencymapping" />
+                <entry key="org.kireibpm.engine.dependency.model.SDependency" value="dependency" />
+                <entry key="org.kireibpm.engine.dependency.model.SDependencyMapping" value="dependencymapping" />
                 <!-- data instance -->
-                <entry key="org.bonitasoft.engine.data.instance.model.SDataInstance" value="dataInstance" />
+                <entry key="org.kireibpm.engine.data.instance.model.SDataInstance" value="dataInstance" />
                 <!-- archived data instance -->
-                <entry key="org.bonitasoft.engine.data.instance.model.archive.SADataInstance" value="saDataInstance" />
+                <entry key="org.kireibpm.engine.data.instance.model.archive.SADataInstance" value="saDataInstance" />
                 <!-- command -->
-                <entry key="org.bonitasoft.engine.command.model.SCommand" value="command" />
+                <entry key="org.kireibpm.engine.command.model.SCommand" value="command" />
                 <!-- category -->
-                <entry key="org.bonitasoft.engine.core.category.model.SCategory" value="category" />
-                <entry key="org.bonitasoft.engine.core.category.model.SProcessCategoryMapping" value="categorymapping" />
+                <entry key="org.kireibpm.engine.core.category.model.SCategory" value="category" />
+                <entry key="org.kireibpm.engine.core.category.model.SProcessCategoryMapping" value="categorymapping" />
                 <!-- application -->
-                <entry key="org.bonitasoft.engine.business.application.model.SApplicationWithIcon" value="application" />
-                <entry key="org.bonitasoft.engine.business.application.model.SApplication" value="application" />
-                <entry key="org.bonitasoft.engine.business.application.model.SApplicationPage" value="applicationPage" />
-                <entry key="org.bonitasoft.engine.business.application.model.SApplicationMenu" value="applicationMenu" />
+                <entry key="org.kireibpm.engine.business.application.model.SApplicationWithIcon" value="application" />
+                <entry key="org.kireibpm.engine.business.application.model.SApplication" value="application" />
+                <entry key="org.kireibpm.engine.business.application.model.SApplicationPage" value="applicationPage" />
+                <entry key="org.kireibpm.engine.business.application.model.SApplicationMenu" value="applicationMenu" />
                 <!-- form mapping -->
-                <entry key="org.bonitasoft.engine.core.form.SFormMapping" value="formmap" />
-                <entry key="org.bonitasoft.engine.page.SPageMapping" value="pagemap" />
+                <entry key="org.kireibpm.engine.core.form.SFormMapping" value="formmap" />
+                <entry key="org.kireibpm.engine.page.SPageMapping" value="pagemap" />
                 <!-- contract -->
-                <entry key="org.bonitasoft.engine.core.contract.data.STaskContractData" value="tcd" />
-                <entry key="org.bonitasoft.engine.core.contract.data.SATaskContractData" value="atcd" />
-                <entry key="org.bonitasoft.engine.core.contract.data.SProcessContractData" value="pcd" />
-                <entry key="org.bonitasoft.engine.core.contract.data.SAProcessContractData" value="apcd" />
+                <entry key="org.kireibpm.engine.core.contract.data.STaskContractData" value="tcd" />
+                <entry key="org.kireibpm.engine.core.contract.data.SATaskContractData" value="atcd" />
+                <entry key="org.kireibpm.engine.core.contract.data.SProcessContractData" value="pcd" />
+                <entry key="org.kireibpm.engine.core.contract.data.SAProcessContractData" value="apcd" />
             </map>
         </property>
         <property name="entities">
             <set>
-                <value>org.bonitasoft.engine.core.process.definition.model.SProcessDefinitionDeployInfo</value>
-                <value>org.bonitasoft.engine.core.process.definition.model.SProcessDefinitionDesignContent</value>
-                <value>org.bonitasoft.engine.identity.model.SContactInfo</value>
-                <value>org.bonitasoft.engine.identity.model.SCustomUserInfoDefinition</value>
-                <value>org.bonitasoft.engine.identity.model.SCustomUserInfoValue</value>
-                <value>org.bonitasoft.engine.identity.model.SGroup</value>
-                <value>org.bonitasoft.engine.identity.model.SHavingIcon</value>
-                <value>org.bonitasoft.engine.identity.SIcon</value>
-                <value>org.bonitasoft.engine.identity.model.SRole</value>
-                <value>org.bonitasoft.engine.identity.model.SUser</value>
-                <value>org.bonitasoft.engine.identity.model.SUserLogin</value>
-                <value>org.bonitasoft.engine.identity.model.SUserMembership</value>
-                <value>org.bonitasoft.engine.external.identity.mapping.model.SExternalIdentityMapping</value>
-                <value>org.bonitasoft.engine.actor.mapping.model.SActor</value>
-                <value>org.bonitasoft.engine.actor.mapping.model.SActorMember</value>
-                <value>org.bonitasoft.engine.business.application.model.SApplicationWithIcon</value>
-                <value>org.bonitasoft.engine.business.application.model.SApplication</value>
-                <value>org.bonitasoft.engine.business.application.model.SApplicationPage</value>
-                <value>org.bonitasoft.engine.business.application.model.SApplicationMenu</value>
-                <value>org.bonitasoft.engine.platform.model.SPlatform</value>
-                <value>org.bonitasoft.engine.platform.model.STenant</value>
-                <value>org.bonitasoft.engine.platform.command.model.SPlatformCommand</value>
-                <value>org.bonitasoft.engine.core.category.model.SCategory</value>
-                <value>org.bonitasoft.engine.core.category.model.SProcessCategoryMapping</value>
-                <value>org.bonitasoft.engine.scheduler.model.SJobDescriptor</value>
-                <value>org.bonitasoft.engine.scheduler.model.SJobParameter</value>
-                <value>org.bonitasoft.engine.scheduler.model.SJobLog</value>
-                <value>org.bonitasoft.engine.command.model.SCommand</value>
-                <value>org.bonitasoft.engine.core.process.comment.model.SComment</value>
-                <value>org.bonitasoft.engine.core.process.comment.model.SHumanComment</value>
-                <value>org.bonitasoft.engine.core.process.comment.model.SSystemComment</value>
-                <value>org.bonitasoft.engine.core.process.comment.model.archive.SAComment</value>
-                <value>org.bonitasoft.engine.dependency.model.SDependency</value>
-                <value>org.bonitasoft.engine.dependency.model.SDependencyMapping</value>
-                <value>org.bonitasoft.engine.dependency.model.SPlatformDependency</value>
-                <value>org.bonitasoft.engine.dependency.model.SPlatformDependencyMapping</value>
-                <value>org.bonitasoft.engine.core.contract.data.SContractData</value>
-                <value>org.bonitasoft.engine.core.contract.data.SProcessContractData</value>
-                <value>org.bonitasoft.engine.core.contract.data.STaskContractData</value>
-                <value>org.bonitasoft.engine.core.contract.data.SAContractData</value>
-                <value>org.bonitasoft.engine.core.contract.data.SAProcessContractData</value>
-                <value>org.bonitasoft.engine.core.contract.data.SATaskContractData</value>
-                <value>org.bonitasoft.engine.core.document.model.SLightDocument</value>
-                <value>org.bonitasoft.engine.core.document.model.SDocument</value>
-                <value>org.bonitasoft.engine.core.document.model.SDocumentMapping</value>
-                <value>org.bonitasoft.engine.core.document.model.SMappedDocument</value>
-                <value>org.bonitasoft.engine.core.document.model.archive.SADocumentMapping</value>
-                <value>org.bonitasoft.engine.core.document.model.archive.SAMappedDocument</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SABlobDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SABooleanDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SADataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SADateDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SADoubleDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAFloatDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAIntegerDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SALongDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SALongTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAShortTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAXMLDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.archive.SAXMLObjectDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SBlobDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SBooleanDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SDateDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SDoubleDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SFloatDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SIntegerDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SLongDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SLongTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SShortTextDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SXMLDataInstance</value>
-                <value>org.bonitasoft.engine.data.instance.model.SXMLObjectDataInstance</value>
-                <value>org.bonitasoft.engine.page.SPage</value>
-                <value>org.bonitasoft.engine.page.SPageWithContent</value>
-                <value>org.bonitasoft.engine.page.SPageMapping</value>
-                <value>org.bonitasoft.engine.profile.model.SProfile</value>
-                <value>org.bonitasoft.engine.profile.model.SProfileMember</value>
-                <value>org.bonitasoft.engine.parameter.SParameter</value>
-                <value>org.bonitasoft.engine.resources.SBARResourceLight</value>
-                <value>org.bonitasoft.engine.resources.SBARResource</value>
-                <value>org.bonitasoft.engine.resources.STenantResource</value>
-                <value>org.bonitasoft.engine.resources.STenantResourceLight</value>
-                <value>org.bonitasoft.engine.temporary.content.STemporaryContent</value>
-                <value>org.bonitasoft.engine.supervisor.mapping.model.SProcessSupervisor</value>
-                <value>org.bonitasoft.engine.core.form.SFormMapping</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SProcessInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SFlowNodeInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SHumanTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SUserTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SManualTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SAutomaticTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SReceiveTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SSendTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SCallActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SSubProcessActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SLoopActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SMultiInstanceActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SGatewayInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SConnectorInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SConnectorInstanceWithFailureInfo</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SCatchEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SStartEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SIntermediateCatchEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SBoundaryEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SThrowEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SIntermediateThrowEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.SEndEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SMessageInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingEvent</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingMessageEvent</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingSignalEvent</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SWaitingErrorEvent</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.SPendingActivityMapping</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SSimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SProcessSimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SFlowNodeSimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.business.data.SProcessMultiRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAProcessInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAFlowNodeInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAHumanTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAUserTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAManualTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAAutomaticTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAReceiveTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SASendTaskInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SACallActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SASubProcessActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SALoopActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAMultiInstanceActivityInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAGatewayInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.SAConnectorInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SACatchEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAStartEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAIntermediateCatchEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SABoundaryEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAThrowEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAIntermediateThrowEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.event.SAEndEventInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SARefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SASimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SAProcessSimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SAFlowNodeSimpleRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.core.process.instance.model.archive.business.data.SAProcessMultiRefBusinessDataInstance</value>
-                <value>org.bonitasoft.engine.queriablelogger.model.SQueriableLog</value>
-                <value>org.bonitasoft.engine.queriablelogger.model.SQueriableLogParameter</value>
+                <value>org.kireibpm.engine.core.process.definition.model.SProcessDefinitionDeployInfo</value>
+                <value>org.kireibpm.engine.core.process.definition.model.SProcessDefinitionDesignContent</value>
+                <value>org.kireibpm.engine.identity.model.SContactInfo</value>
+                <value>org.kireibpm.engine.identity.model.SCustomUserInfoDefinition</value>
+                <value>org.kireibpm.engine.identity.model.SCustomUserInfoValue</value>
+                <value>org.kireibpm.engine.identity.model.SGroup</value>
+                <value>org.kireibpm.engine.identity.model.SHavingIcon</value>
+                <value>org.kireibpm.engine.identity.SIcon</value>
+                <value>org.kireibpm.engine.identity.model.SRole</value>
+                <value>org.kireibpm.engine.identity.model.SUser</value>
+                <value>org.kireibpm.engine.identity.model.SUserLogin</value>
+                <value>org.kireibpm.engine.identity.model.SUserMembership</value>
+                <value>org.kireibpm.engine.external.identity.mapping.model.SExternalIdentityMapping</value>
+                <value>org.kireibpm.engine.actor.mapping.model.SActor</value>
+                <value>org.kireibpm.engine.actor.mapping.model.SActorMember</value>
+                <value>org.kireibpm.engine.business.application.model.SApplicationWithIcon</value>
+                <value>org.kireibpm.engine.business.application.model.SApplication</value>
+                <value>org.kireibpm.engine.business.application.model.SApplicationPage</value>
+                <value>org.kireibpm.engine.business.application.model.SApplicationMenu</value>
+                <value>org.kireibpm.engine.platform.model.SPlatform</value>
+                <value>org.kireibpm.engine.platform.model.STenant</value>
+                <value>org.kireibpm.engine.platform.command.model.SPlatformCommand</value>
+                <value>org.kireibpm.engine.core.category.model.SCategory</value>
+                <value>org.kireibpm.engine.core.category.model.SProcessCategoryMapping</value>
+                <value>org.kireibpm.engine.scheduler.model.SJobDescriptor</value>
+                <value>org.kireibpm.engine.scheduler.model.SJobParameter</value>
+                <value>org.kireibpm.engine.scheduler.model.SJobLog</value>
+                <value>org.kireibpm.engine.command.model.SCommand</value>
+                <value>org.kireibpm.engine.core.process.comment.model.SComment</value>
+                <value>org.kireibpm.engine.core.process.comment.model.SHumanComment</value>
+                <value>org.kireibpm.engine.core.process.comment.model.SSystemComment</value>
+                <value>org.kireibpm.engine.core.process.comment.model.archive.SAComment</value>
+                <value>org.kireibpm.engine.dependency.model.SDependency</value>
+                <value>org.kireibpm.engine.dependency.model.SDependencyMapping</value>
+                <value>org.kireibpm.engine.dependency.model.SPlatformDependency</value>
+                <value>org.kireibpm.engine.dependency.model.SPlatformDependencyMapping</value>
+                <value>org.kireibpm.engine.core.contract.data.SContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.SProcessContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.STaskContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.SAContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.SAProcessContractData</value>
+                <value>org.kireibpm.engine.core.contract.data.SATaskContractData</value>
+                <value>org.kireibpm.engine.core.document.model.SLightDocument</value>
+                <value>org.kireibpm.engine.core.document.model.SDocument</value>
+                <value>org.kireibpm.engine.core.document.model.SDocumentMapping</value>
+                <value>org.kireibpm.engine.core.document.model.SMappedDocument</value>
+                <value>org.kireibpm.engine.core.document.model.archive.SADocumentMapping</value>
+                <value>org.kireibpm.engine.core.document.model.archive.SAMappedDocument</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SABlobDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SABooleanDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SADataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SADateDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SADoubleDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAFloatDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAIntegerDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SALongDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SALongTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAShortTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAXMLDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.archive.SAXMLObjectDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SBlobDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SBooleanDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SDateDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SDoubleDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SFloatDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SIntegerDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SLongDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SLongTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SShortTextDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SXMLDataInstance</value>
+                <value>org.kireibpm.engine.data.instance.model.SXMLObjectDataInstance</value>
+                <value>org.kireibpm.engine.page.SPage</value>
+                <value>org.kireibpm.engine.page.SPageWithContent</value>
+                <value>org.kireibpm.engine.page.SPageMapping</value>
+                <value>org.kireibpm.engine.profile.model.SProfile</value>
+                <value>org.kireibpm.engine.profile.model.SProfileMember</value>
+                <value>org.kireibpm.engine.parameter.SParameter</value>
+                <value>org.kireibpm.engine.resources.SBARResourceLight</value>
+                <value>org.kireibpm.engine.resources.SBARResource</value>
+                <value>org.kireibpm.engine.resources.STenantResource</value>
+                <value>org.kireibpm.engine.resources.STenantResourceLight</value>
+                <value>org.kireibpm.engine.temporary.content.STemporaryContent</value>
+                <value>org.kireibpm.engine.supervisor.mapping.model.SProcessSupervisor</value>
+                <value>org.kireibpm.engine.core.form.SFormMapping</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SProcessInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SFlowNodeInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SHumanTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SUserTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SManualTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SAutomaticTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SReceiveTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SSendTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SCallActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SSubProcessActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SLoopActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SMultiInstanceActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SGatewayInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SConnectorInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SConnectorInstanceWithFailureInfo</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SCatchEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SStartEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SIntermediateCatchEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SBoundaryEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SThrowEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SIntermediateThrowEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.SEndEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.trigger.STimerEventTriggerInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SMessageInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingEvent</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingMessageEvent</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingSignalEvent</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SWaitingErrorEvent</value>
+                <value>org.kireibpm.engine.core.process.instance.model.SPendingActivityMapping</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SProcessSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SFlowNodeSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.business.data.SProcessMultiRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAProcessInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAFlowNodeInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAHumanTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAUserTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAManualTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAAutomaticTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAReceiveTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SASendTaskInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SACallActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SASubProcessActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SALoopActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAMultiInstanceActivityInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAGatewayInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.SAConnectorInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SACatchEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAStartEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAIntermediateCatchEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SABoundaryEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAThrowEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAIntermediateThrowEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.event.SAEndEventInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SARefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SASimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SAProcessSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SAFlowNodeSimpleRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.core.process.instance.model.archive.business.data.SAProcessMultiRefBusinessDataInstance</value>
+                <value>org.kireibpm.engine.queriablelogger.model.SQueriableLog</value>
+                <value>org.kireibpm.engine.queriablelogger.model.SQueriableLogParameter</value>
             </set>
         </property>
     </bean>
 
-    <bean id="extraHibernateProperties" class="org.bonitasoft.engine.service.impl.MapToPropertiesFactoryBean">
+    <bean id="extraHibernateProperties" class="org.kireibpm.engine.service.impl.MapToPropertiesFactoryBean">
         <property name="map">
             <map>
             </map>
         </property>
     </bean>
 
-    <bean id="queryBuilderFactory" class="org.bonitasoft.engine.persistence.QueryBuilderFactory">
+    <bean id="queryBuilderFactory" class="org.kireibpm.engine.persistence.QueryBuilderFactory">
         <constructor-arg name="orderByCheckingMode" value="${sysprop.bonita.orderby.checking.mode:NONE}" />
         <constructor-arg name="classAliasMappings">
             <bean factory-bean="hbmConfigurationProvider" factory-method="getClassAliasMappings" />
@@ -1031,14 +1031,14 @@
         <constructor-arg name="likeEscapeCharacter" value="${bonita.platform.persistence.tenant.likeEscapeCharacter}" />
     </bean>
 
-    <bean id="hbmConfigurationProviderProperties" parent="communityHbmConfigurationProviderProperties" class="org.bonitasoft.engine.service.impl.MapToPropertiesFactoryBean">
+    <bean id="hbmConfigurationProviderProperties" parent="communityHbmConfigurationProviderProperties" class="org.kireibpm.engine.service.impl.MapToPropertiesFactoryBean">
         <property name="map">
             <map merge="true">
             </map>
         </property>
     </bean>
 
-    <bean id="communityHbmConfigurationProviderProperties" class="org.bonitasoft.engine.service.impl.MapToPropertiesFactoryBean">
+    <bean id="communityHbmConfigurationProviderProperties" class="org.kireibpm.engine.service.impl.MapToPropertiesFactoryBean">
         <property name="map">
             <map>
                 <entry key="hibernate.session.events.log.LOG_QUERIES_SLOWER_THAN_MS" value="${bonita.platform.persistence.dbquery.warnWhenLongerThanMillis}" />
@@ -1064,49 +1064,49 @@
     <bean id="mappingExclusions" class="org.springframework.beans.factory.config.ListFactoryBean">
         <property name="sourceList">
             <list>
-                <value>org.bonitasoft.engine.core.process.instance.model.event.handling.SMessageEventCouple</value>
+                <value>org.kireibpm.engine.core.process.instance.model.event.handling.SMessageEventCouple</value>
             </list>
         </property>
     </bean>
-    <bean id="hbmConfigurationProvider" class="org.bonitasoft.engine.persistence.HibernateConfigurationProviderImpl">
+    <bean id="hbmConfigurationProvider" class="org.kireibpm.engine.persistence.HibernateConfigurationProviderImpl">
         <constructor-arg name="properties" ref="hbmConfigurationProviderProperties" />
         <constructor-arg name="mappingExclusions" ref="mappingExclusions" />
         <constructor-arg ref="hbmResourcesConfigurationProvider" />
     </bean>
 
-    <bean id="hbmResourcesConfigurationProvider" class="org.bonitasoft.engine.persistence.HibernateResourcesConfigurationProviderImpl" autowire="byType" />
+    <bean id="hbmResourcesConfigurationProvider" class="org.kireibpm.engine.persistence.HibernateResourcesConfigurationProviderImpl" autowire="byType" />
 
 
 
-    <bean id="sessionService" class="org.bonitasoft.engine.session.impl.SessionServiceImpl">
+    <bean id="sessionService" class="org.kireibpm.engine.session.impl.SessionServiceImpl">
         <constructor-arg name="applicationName" value="BPM" />
         <!-- set Engine session duration (in ms) : -->
         <property name="sessionDuration" value="${bonita.runtime.session.duration:${bonita.tenant.session.duration:3600000}}" />
     </bean>
 
-    <bean id="queriableLogSessionProvider" class="org.bonitasoft.engine.services.impl.QueriableLogSessionProviderImpl">
+    <bean id="queriableLogSessionProvider" class="org.kireibpm.engine.services.impl.QueriableLogSessionProviderImpl">
         <constructor-arg name="sessionService" ref="sessionService" />
     </bean>
 
-    <bean id="tenantRecorderSync" class="org.bonitasoft.engine.recorder.impl.RecorderImpl" primary="true">
+    <bean id="tenantRecorderSync" class="org.kireibpm.engine.recorder.impl.RecorderImpl" primary="true">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="eventService" ref="platformEventService" />
     </bean>
 
-    <bean id="searchEntitiesDescriptor" class="org.bonitasoft.engine.search.descriptor.SearchEntitiesDescriptor">
+    <bean id="searchEntitiesDescriptor" class="org.kireibpm.engine.search.descriptor.SearchEntitiesDescriptor">
     </bean>
 
-    <bean id="containerRegistry" class="org.bonitasoft.engine.execution.ContainerRegistry">
+    <bean id="containerRegistry" class="org.kireibpm.engine.execution.ContainerRegistry">
         <constructor-arg name="workService" ref="workService" />
         <constructor-arg name="workFactory" ref="workFactory" />
     </bean>
 
-    <bean id="parentContainerResolver" class="org.bonitasoft.engine.data.ParentContainerResolverImpl">
+    <bean id="parentContainerResolver" class="org.kireibpm.engine.data.ParentContainerResolverImpl">
         <constructor-arg name="flowNodeInstanceService" ref="activityInstanceService" />
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
     </bean>
 
-    <bean id="bpmInstancesCreator" class="org.bonitasoft.engine.bpm.model.impl.BPMInstancesCreator">
+    <bean id="bpmInstancesCreator" class="org.kireibpm.engine.bpm.model.impl.BPMInstancesCreator">
         <constructor-arg name="activityInstanceService" ref="activityInstanceService" />
         <constructor-arg name="actorMappingService" ref="actorMappingService" />
         <constructor-arg name="gatewayInstanceService" ref="gatewayInstanceService" />
@@ -1120,18 +1120,18 @@
 
     </bean>
 
-    <bean id="waitingEventsInterrupter" class="org.bonitasoft.engine.execution.WaitingEventsInterrupter">
+    <bean id="waitingEventsInterrupter" class="org.kireibpm.engine.execution.WaitingEventsInterrupter">
         <constructor-arg name="eventInstanceService" ref="eventInstanceService" />
         <constructor-arg name="schedulerService" ref="scheduler" />
     </bean>
 
-    <bean id="processInstanceInterruptor" class="org.bonitasoft.engine.execution.ProcessInstanceInterruptor">
+    <bean id="processInstanceInterruptor" class="org.kireibpm.engine.execution.ProcessInstanceInterruptor">
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
         <constructor-arg name="flowNodeInstanceService" ref="activityInstanceService" />
         <constructor-arg name="containerRegistry" ref="containerRegistry" />
     </bean>
 
-    <bean id="eventsHandler" class="org.bonitasoft.engine.execution.event.EventsHandler">
+    <bean id="eventsHandler" class="org.kireibpm.engine.execution.event.EventsHandler">
         <constructor-arg name="schedulerService" ref="scheduler" />
         <constructor-arg name="expressionResolverService" ref="expressionResolverService" />
         <constructor-arg name="eventInstanceService" ref="eventInstanceService" />
@@ -1148,7 +1148,7 @@
     </bean>
 
 
-    <bean id="messagesHandlingService" class="org.bonitasoft.engine.message.MessagesHandlingService">
+    <bean id="messagesHandlingService" class="org.kireibpm.engine.message.MessagesHandlingService">
         <constructor-arg name="eventInstanceService" ref="eventInstanceService" />
         <constructor-arg name="workService" ref="workService" />
         <constructor-arg name="tenantId" value="${tenantId}" />
@@ -1158,26 +1158,26 @@
     </bean>
 
     <bean id="transitionConditionEvaluator"
-          class="org.bonitasoft.engine.execution.transition.TransitionConditionEvaluator">
+          class="org.kireibpm.engine.execution.transition.TransitionConditionEvaluator">
         <constructor-arg name="resolverService" ref="expressionResolverService" />
     </bean>
 
-    <bean id="defaultTransitionGetter" class="org.bonitasoft.engine.execution.transition.DefaultTransitionGetter" />
+    <bean id="defaultTransitionGetter" class="org.kireibpm.engine.execution.transition.DefaultTransitionGetter" />
 
     <bean id="implicitGatewayTransitionEvaluator"
-          class="org.bonitasoft.engine.execution.transition.ImplicitGatewayTransitionEvaluator">
+          class="org.kireibpm.engine.execution.transition.ImplicitGatewayTransitionEvaluator">
         <constructor-arg name="conditionEvaluator" ref="transitionConditionEvaluator" />
         <constructor-arg name="defaultTransitionGetter" ref="defaultTransitionGetter" />
     </bean>
 
 
     <bean id="inclusiveGatewayTransitionEvaluationStrategy"
-          class="org.bonitasoft.engine.execution.transition.InclusiveGatewayTransitionEvaluationStrategy" />
+          class="org.kireibpm.engine.execution.transition.InclusiveGatewayTransitionEvaluationStrategy" />
     <bean id="exclusiveGatewayTransitionEvaluationStrategy"
-          class="org.bonitasoft.engine.execution.transition.ExclusiveGatewayTransitionEvaluationStrategy" />
+          class="org.kireibpm.engine.execution.transition.ExclusiveGatewayTransitionEvaluationStrategy" />
 
     <bean id="inclusiveTransitionEvaluator"
-          class="org.bonitasoft.engine.execution.transition.InclusiveExclusiveTransitionEvaluator">
+          class="org.kireibpm.engine.execution.transition.InclusiveExclusiveTransitionEvaluator">
         <constructor-arg name="strategy" ref="inclusiveGatewayTransitionEvaluationStrategy" />
         <constructor-arg name="evaluator" ref="transitionConditionEvaluator" />
         <constructor-arg name="defaultTransitionGetter" ref="defaultTransitionGetter" />
@@ -1185,23 +1185,23 @@
     </bean>
 
     <bean id="exclusiveTransitionEvaluator"
-          class="org.bonitasoft.engine.execution.transition.InclusiveExclusiveTransitionEvaluator">
+          class="org.kireibpm.engine.execution.transition.InclusiveExclusiveTransitionEvaluator">
         <constructor-arg name="strategy" ref="exclusiveGatewayTransitionEvaluationStrategy" />
         <constructor-arg name="evaluator" ref="transitionConditionEvaluator" />
         <constructor-arg name="defaultTransitionGetter" ref="defaultTransitionGetter" />
     </bean>
 
     <bean id="parallelGatewayTransitionEvaluator"
-          class="org.bonitasoft.engine.execution.transition.ParallelGatewayTransitionEvaluator" />
+          class="org.kireibpm.engine.execution.transition.ParallelGatewayTransitionEvaluator" />
 
-    <bean id="transitionEvaluator" class="org.bonitasoft.engine.execution.TransitionEvaluator">
+    <bean id="transitionEvaluator" class="org.kireibpm.engine.execution.TransitionEvaluator">
         <constructor-arg name="implicitGatewayTransitionEvaluator" ref="implicitGatewayTransitionEvaluator" />
         <constructor-arg name="parallelGatewayTransitionEvaluator" ref="parallelGatewayTransitionEvaluator" />
         <constructor-arg name="inclusiveTransitionEvaluator" ref="inclusiveTransitionEvaluator" />
         <constructor-arg name="exclusiveTransitionEvaluator" ref="exclusiveTransitionEvaluator" />
     </bean>
 
-    <bean id="processExecutor" class="org.bonitasoft.engine.execution.ProcessExecutorImpl">
+    <bean id="processExecutor" class="org.kireibpm.engine.execution.ProcessExecutorImpl">
         <constructor-arg name="activityInstanceService" ref="activityInstanceService" />
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
         <constructor-arg name="flowNodeExecutor" ref="flowNodeExecutor" />
@@ -1218,7 +1218,7 @@
         <constructor-arg name="handlers">
             <map>
                 <entry key="PROCESSINSTANCE_STATE_UPDATED">
-                    <bean class="org.bonitasoft.engine.execution.handler.ArchiveProcessInstancesHandler" />
+                    <bean class="org.kireibpm.engine.execution.handler.ArchiveProcessInstancesHandler" />
                 </entry>
             </map>
         </constructor-arg>
@@ -1235,74 +1235,74 @@
     </bean>
 
     <bean id="documentReferenceExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.DocumentReferenceExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.DocumentReferenceExpressionExecutorStrategy">
         <constructor-arg name="documentService" ref="documentService" />
         <constructor-arg name="activityInstanceService" ref="activityInstanceService" />
     </bean>
 
     <bean id="documentListReferenceExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.DocumentListReferenceExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.DocumentListReferenceExpressionExecutorStrategy">
         <constructor-arg name="documentService" ref="documentService" />
         <constructor-arg name="activityInstanceService" ref="activityInstanceService" />
         <constructor-arg name="processDefinitionService" ref="processDefinitionService" />
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
     </bean>
 
-    <bean id="dependencyResolver" class="org.bonitasoft.engine.api.impl.resolver.BusinessArchiveArtifactsManager">
+    <bean id="dependencyResolver" class="org.kireibpm.engine.api.impl.resolver.BusinessArchiveArtifactsManager">
         <constructor-arg name="dependencyResolvers">
             <list>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.ClasspathArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.ClasspathArtifactManager">
                     <constructor-arg name="dependencyService" ref="dependencyService" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.ActorBusinessArchiveArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.ActorBusinessArchiveArtifactManager">
                     <constructor-arg name="actorMappingService" ref="actorMappingService" />
                     <constructor-arg name="identityService" ref="identityService" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.ConnectorBusinessArchiveArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.ConnectorBusinessArchiveArtifactManager">
                     <constructor-arg name="connectorService" ref="connectorService" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.UserFilterBusinessArchiveArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.UserFilterBusinessArchiveArtifactManager">
                     <constructor-arg name="userFilterService" ref="userFilterService" />
                     <constructor-arg name="processResourcesService" ref="processResourcesService" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.ParameterBusinessArchiveArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.ParameterBusinessArchiveArtifactManager">
                     <constructor-arg name="parameterService" ref="parameterService" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.FormMappingAndPageArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.FormMappingAndPageArtifactManager">
                     <constructor-arg name="sessionService" ref="sessionService" />
                     <constructor-arg name="pageService" ref="pageService" />
                     <constructor-arg name="formMappingService" ref="formMappingService" />
                     <constructor-arg name="processDefinitionService" ref="processDefinitionService" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.BusinessDataBusinessArchiveArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.BusinessDataBusinessArchiveArtifactManager">
                     <constructor-arg name="businessDataRepository" ref="businessDataRepository" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.DocumentInitialValueArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.DocumentInitialValueArtifactManager">
                     <constructor-arg name="processResourcesService" ref="processResourcesService" />
                 </bean>
-                <bean class="org.bonitasoft.engine.api.impl.resolver.ExternalResourceArtifactManager">
+                <bean class="org.kireibpm.engine.api.impl.resolver.ExternalResourceArtifactManager">
                     <constructor-arg name="processResourcesService" ref="processResourcesService" />
                 </bean>
             </list>
         </constructor-arg>
     </bean>
 
-    <bean id="processResourcesService" class="org.bonitasoft.engine.resources.ProcessResourcesServiceImpl">
+    <bean id="processResourcesService" class="org.kireibpm.engine.resources.ProcessResourcesServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
     </bean>
 
-    <bean id="tenantResourcesService" class="org.bonitasoft.engine.resources.TenantResourcesServiceImpl">
+    <bean id="tenantResourcesService" class="org.kireibpm.engine.resources.TenantResourcesServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
     </bean>
 
-    <bean id="businessArchiveService" class="org.bonitasoft.engine.bar.BusinessArchiveServiceImpl">
+    <bean id="businessArchiveService" class="org.kireibpm.engine.bar.BusinessArchiveServiceImpl">
         <constructor-arg name="processDefinitionService" ref="processDefinitionService" />
         <constructor-arg name="businessArchiveArtifactsManager" ref="dependencyResolver" />
     </bean>
 
-    <bean id="commandService" class="org.bonitasoft.engine.command.api.impl.CommandServiceImpl">
+    <bean id="commandService" class="org.kireibpm.engine.command.api.impl.CommandServiceImpl">
         <constructor-arg name="eventService" ref="platformEventService" />
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
@@ -1339,11 +1339,11 @@
     </bean>
 
 
-    <bean id="defaultCommandProvider" class="org.bonitasoft.engine.command.api.impl.CommandProvider">
+    <bean id="defaultCommandProvider" class="org.kireibpm.engine.command.api.impl.CommandProvider">
         <property name="defaultCommands" ref="commandsToDeployAtStartup" />
     </bean>
 
-    <bean id="executeBDMQuery" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="executeBDMQuery" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>executeBDMQuery</value>
         </constructor-arg>
@@ -1354,12 +1354,12 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.command.ExecuteBDMQueryCommand</value>
+            <value>org.kireibpm.engine.command.ExecuteBDMQueryCommand</value>
         </constructor-arg>
     </bean>
 
-    <!-- Used in bonita-web org.bonitasoft.web.rest.server.datastore.bpm.cases.CommentDatastore#runSupervisorSearch -->
-    <bean id="searchSCommentSupervisedBy" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <!-- Used in bonita-web org.kireibpm.web.rest.server.datastore.bpm.cases.CommentDatastore#runSupervisorSearch -->
+    <bean id="searchSCommentSupervisedBy" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>searchSCommentSupervisedBy</value>
         </constructor-arg>
@@ -1370,11 +1370,11 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.external.comment.SearchCommentsSupervisedBy</value>
+            <value>org.kireibpm.engine.external.comment.SearchCommentsSupervisedBy</value>
         </constructor-arg>
     </bean>
 
-    <bean id="addEntityMemberCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="addEntityMemberCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>addEntityMemberCommand</value>
         </constructor-arg>
@@ -1385,11 +1385,11 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.external.identitymapping.AddEntityMemberCommand</value>
+            <value>org.kireibpm.engine.external.identitymapping.AddEntityMemberCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="removeEntityMemberCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="removeEntityMemberCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>removeEntityMemberCommand</value>
         </constructor-arg>
@@ -1397,11 +1397,11 @@
             <value>Removes a Entity member mapping: ENTITY_MEMBER_ID_KEY: Entity member id to remove</value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.external.identitymapping.RemoveEntityMemberCommand</value>
+            <value>org.kireibpm.engine.external.identitymapping.RemoveEntityMemberCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="searchEntityMembersCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="searchEntityMembersCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>searchEntityMembersCommand</value>
         </constructor-arg>
@@ -1413,11 +1413,11 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.external.identitymapping.SearchEntityMembersCommand</value>
+            <value>org.kireibpm.engine.external.identitymapping.SearchEntityMembersCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="searchEntityMembersForUserCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="searchEntityMembersForUserCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>searchEntityMembersForUserCommand</value>
         </constructor-arg>
@@ -1430,11 +1430,11 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.external.identitymapping.SearchEntityMembersForUserCommand</value>
+            <value>org.kireibpm.engine.external.identitymapping.SearchEntityMembersForUserCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="deleteEntityMembersCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="deleteEntityMembersCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>deleteEntityMembersCommand</value>
         </constructor-arg>
@@ -1446,12 +1446,12 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.external.identitymapping.DeleteEntityMembersCommand</value>
+            <value>org.kireibpm.engine.external.identitymapping.DeleteEntityMembersCommand</value>
         </constructor-arg>
     </bean>
 
     <!-- Used in tests only, TODO: Remove it-->
-    <bean id="searchWaitingEventsCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="searchWaitingEventsCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>searchWaitingEventsCommand</value>
         </constructor-arg>
@@ -1459,11 +1459,11 @@
             <value>Search waiting events. Parameter keys: searchOptions.</value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.command.system.SearchWaitingEventsCommand</value>
+            <value>org.kireibpm.engine.command.system.SearchWaitingEventsCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="advancedStartProcessCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="advancedStartProcessCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>advancedStartProcessCommand</value>
         </constructor-arg>
@@ -1471,11 +1471,11 @@
             <value>Advanced start process.</value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.command.AdvancedStartProcessCommand</value>
+            <value>org.kireibpm.engine.command.AdvancedStartProcessCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="getBusinessDataByIdCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="getBusinessDataByIdCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>getBusinessDataById</value>
         </constructor-arg>
@@ -1483,11 +1483,11 @@
             <value>Get the business data via its identifier and class name, and returns its Json representation.</value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.command.GetBusinessDataByIdCommand</value>
+            <value>org.kireibpm.engine.command.GetBusinessDataByIdCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="getBusinessDataByIdsCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="getBusinessDataByIdsCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>getBusinessDataByIds</value>
         </constructor-arg>
@@ -1496,11 +1496,11 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.command.GetBusinessDataByIdsCommand</value>
+            <value>org.kireibpm.engine.command.GetBusinessDataByIdsCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="getBusinessDataByQueryCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="getBusinessDataByQueryCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>getBusinessDataByQueryCommand</value>
         </constructor-arg>
@@ -1511,12 +1511,12 @@
             </value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.command.GetBusinessDataByQueryCommand</value>
+            <value>org.kireibpm.engine.command.GetBusinessDataByQueryCommand</value>
         </constructor-arg>
     </bean>
 
 
-    <bean id="multipleStartPointsProcessCommand" class="org.bonitasoft.engine.command.api.impl.CommandDeployment">
+    <bean id="multipleStartPointsProcessCommand" class="org.kireibpm.engine.command.api.impl.CommandDeployment">
         <constructor-arg name="name">
             <value>multipleStartPointsProcessCommand</value>
         </constructor-arg>
@@ -1524,11 +1524,11 @@
             <value>Advanced start process using multiple start points.</value>
         </constructor-arg>
         <constructor-arg name="implementation">
-            <value>org.bonitasoft.engine.command.MultipleStartPointsProcessCommand</value>
+            <value>org.kireibpm.engine.command.MultipleStartPointsProcessCommand</value>
         </constructor-arg>
     </bean>
 
-    <bean id="connectorExecutor" class="org.bonitasoft.engine.connector.impl.ConnectorExecutorImpl">
+    <bean id="connectorExecutor" class="org.kireibpm.engine.connector.impl.ConnectorExecutorImpl">
         <constructor-arg name="queueCapacity" value="${bonita.tenant.connector.queueCapacity}" />
         <constructor-arg name="corePoolSize" value="${bonita.tenant.connector.corePoolSize}" />
         <constructor-arg name="maximumPoolSize" value="${bonita.tenant.connector.maximumPoolSize}" />
@@ -1539,128 +1539,128 @@
         <constructor-arg name="tenantId" value="${tenantId}" />
     </bean>
 
-    <bean id="expressionService" class="org.bonitasoft.engine.expression.impl.ExpressionServiceImpl">
+    <bean id="expressionService" class="org.kireibpm.engine.expression.impl.ExpressionServiceImpl">
         <constructor-arg name="checkExpressionReturnType" value="true" />
         <constructor-arg name="timeTracker" ref="timeTracker" />
     </bean>
 
     <bean id="expressionExecutorStrategyProvider"
-          class="org.bonitasoft.engine.expression.ExpressionExecutorStrategyProvider" autowire="byType">
+          class="org.kireibpm.engine.expression.ExpressionExecutorStrategyProvider" autowire="byType">
     </bean>
 
-    <bean id="serverLazyLoader" class="org.bonitasoft.engine.business.data.proxy.ServerLazyLoader">
+    <bean id="serverLazyLoader" class="org.kireibpm.engine.business.data.proxy.ServerLazyLoader">
         <constructor-arg name="bdBusinessDataRepository" ref="businessDataRepository" />
     </bean>
 
-    <bean id="serverProxyfier" class="org.bonitasoft.engine.business.data.proxy.ServerProxyfier">
+    <bean id="serverProxyfier" class="org.kireibpm.engine.business.data.proxy.ServerProxyfier">
         <constructor-arg name="lazyLoader" ref="serverLazyLoader" />
     </bean>
 
-    <bean id="businessDataRetriever" class="org.bonitasoft.engine.business.data.BusinessDataRetriever">
+    <bean id="businessDataRetriever" class="org.kireibpm.engine.business.data.BusinessDataRetriever">
         <constructor-arg name="businessDataRepository" ref="businessDataRepository" />
         <constructor-arg name="proxyfier" ref="serverProxyfier" />
     </bean>
 
     <bean id="businessDataExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.BusinessDataExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.BusinessDataExpressionExecutorStrategy">
         <constructor-arg name="refBusinessDataRetriever" ref="refBusinessDataRetriever" />
         <constructor-arg name="businessDataRetriever" ref="businessDataRetriever" />
     </bean>
 
     <bean id="businessObjectDAOExpressionStrategy"
-          class="org.bonitasoft.engine.expression.BusinessObjectDAOExpressionStrategy">
+          class="org.kireibpm.engine.expression.BusinessObjectDAOExpressionStrategy">
         <constructor-arg name="businessDataRepository" ref="businessDataRepository" />
     </bean>
 
     <bean id="queryBusinessDataExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.QueryBusinessDataExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.QueryBusinessDataExpressionExecutorStrategy">
         <constructor-arg name="businessDataRepository" ref="businessDataRepository" />
     </bean>
 
     <bean id="constantExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.ConstantExpressionExecutorStrategy" />
+          class="org.kireibpm.engine.expression.impl.ConstantExpressionExecutorStrategy" />
 
     <bean id="groovyScriptExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.GroovyScriptExpressionExecutorCacheStrategy">
+          class="org.kireibpm.engine.expression.impl.GroovyScriptExpressionExecutorCacheStrategy">
     </bean>
 
     <bean id="groovyScriptConditionExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.GroovyScriptConditionExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.impl.GroovyScriptConditionExpressionExecutorStrategy">
     </bean>
 
     <bean id="inputExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.InputExpressionExecutorStrategy" />
+          class="org.kireibpm.engine.expression.impl.InputExpressionExecutorStrategy" />
 
     <bean id="patternExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.PatternExpressionExecutorStrategy" />
+          class="org.kireibpm.engine.expression.impl.PatternExpressionExecutorStrategy" />
 
     <bean id="xPathReadExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.XPathReadExpressionExecutorStrategy" />
+          class="org.kireibpm.engine.expression.impl.XPathReadExpressionExecutorStrategy" />
 
     <bean id="engineConstantExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.EngineConstantExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.EngineConstantExpressionExecutorStrategy">
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
         <constructor-arg name="activityInstanceService" ref="activityInstanceService" />
         <constructor-arg name="sessionService" ref="sessionService" />
     </bean>
 
     <bean id="contractInputExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.ContractInputExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.ContractInputExpressionExecutorStrategy">
         <constructor-arg name="contractDataService" ref="contractDataService" />
     </bean>
 
     <bean id="listExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.ListExpressionExecutorStrategy" />
+          class="org.kireibpm.engine.expression.impl.ListExpressionExecutorStrategy" />
 
 
     <bean id="businessDataExpressionReferenceExecutorStrategy"
-          class="org.bonitasoft.engine.expression.BusinessDataReferenceExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.BusinessDataReferenceExpressionExecutorStrategy">
         <constructor-arg name="refBusinessDataRetriever" ref="refBusinessDataRetriever" />
     </bean>
 
-    <bean id="equalityComparator" class="org.bonitasoft.engine.expression.impl.condition.EqualityComparator" />
-    <bean id="inequalityComparator" class="org.bonitasoft.engine.expression.impl.condition.InequalityComparator" />
-    <bean id="binaryComparatorMapper" class="org.bonitasoft.engine.expression.impl.condition.BinaryComparatorMapper">
+    <bean id="equalityComparator" class="org.kireibpm.engine.expression.impl.condition.EqualityComparator" />
+    <bean id="inequalityComparator" class="org.kireibpm.engine.expression.impl.condition.InequalityComparator" />
+    <bean id="binaryComparatorMapper" class="org.kireibpm.engine.expression.impl.condition.BinaryComparatorMapper">
         <constructor-arg name="equalityComparator" ref="equalityComparator" />
         <constructor-arg name="inequalityComparator" ref="inequalityComparator" />
     </bean>
 
     <bean id="binaryComparatorExecutor"
-          class="org.bonitasoft.engine.expression.impl.condition.BinaryComparatorExecutor">
+          class="org.kireibpm.engine.expression.impl.condition.BinaryComparatorExecutor">
         <constructor-arg name="mapper" ref="binaryComparatorMapper" />
     </bean>
 
     <bean id="logicalComplementExecutor"
-          class="org.bonitasoft.engine.expression.impl.condition.LogicalComplementExecutor" />
+          class="org.kireibpm.engine.expression.impl.condition.LogicalComplementExecutor" />
 
     <bean id="conditionExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.ConditionExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.impl.ConditionExpressionExecutorStrategy">
         <constructor-arg name="logicalComplementExecutor" ref="logicalComplementExecutor" />
         <constructor-arg name="binaryComparatorExecutor" ref="binaryComparatorExecutor" />
     </bean>
 
     <bean id="javaMethodCallExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.impl.JavaMethodCallExpressionExecutorStrategy" />
+          class="org.kireibpm.engine.expression.impl.JavaMethodCallExpressionExecutorStrategy" />
 
     <bean id="parameterExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.expression.ParameterExpressionExecutorStrategy">
+          class="org.kireibpm.engine.expression.ParameterExpressionExecutorStrategy">
         <constructor-arg name="parameterService" ref="parameterService" />
     </bean>
 
-    <bean id="parameterService" class="org.bonitasoft.engine.parameter.ParameterServiceImpl">
+    <bean id="parameterService" class="org.kireibpm.engine.parameter.ParameterServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
     </bean>
 
-    <bean id="queriableLoggerStrategy" class="org.bonitasoft.engine.services.impl.SimpleQueriableLoggerStrategy" />
+    <bean id="queriableLoggerStrategy" class="org.kireibpm.engine.services.impl.SimpleQueriableLoggerStrategy" />
 
-    <bean id="workFactory" class="org.bonitasoft.engine.execution.work.BPMWorkFactory" />
+    <bean id="workFactory" class="org.kireibpm.engine.execution.work.BPMWorkFactory" />
 
 
-    <bean id="exceptionRetryabilityEvaluator" class="org.bonitasoft.engine.work.DefaultExceptionRetryabilityEvaluator">
+    <bean id="exceptionRetryabilityEvaluator" class="org.kireibpm.engine.work.DefaultExceptionRetryabilityEvaluator">
         <constructor-arg name="exceptionClassesToRetry">
             <list>
-                <value>org.bonitasoft.engine.commons.exceptions.SRetryableException</value>
+                <value>org.kireibpm.engine.commons.exceptions.SRetryableException</value>
 
                 <!-- Related to concurrent updates -->
                 <value>org.hibernate.StaleStateException</value>
@@ -1676,43 +1676,43 @@
                 <value>org.hibernate.exception.JDBCConnectionException</value>
 
                 <!-- Exceptions below might be useful on Microsoft Sql Server when data are not available directly after write -->
-                <!--<value>org.bonitasoft.engine.core.process.instance.api.exceptions.SActivityInstanceNotFoundException</value>-->
-                <!--<value>org.bonitasoft.engine.core.process.instance.api.exceptions.SFlowNodeNotFoundException</value>-->
-                <!--<value>org.bonitasoft.engine.core.process.instance.api.exceptions.SProcessInstanceNotFoundException</value>-->
-                <!--<value>org.bonitasoft.engine.business.data.SBusinessDataNotFoundException</value>-->
-                <!--<value>org.bonitasoft.engine.core.connector.exception.SConnectorInstanceNotFoundException</value>-->
+                <!--<value>org.kireibpm.engine.core.process.instance.api.exceptions.SActivityInstanceNotFoundException</value>-->
+                <!--<value>org.kireibpm.engine.core.process.instance.api.exceptions.SFlowNodeNotFoundException</value>-->
+                <!--<value>org.kireibpm.engine.core.process.instance.api.exceptions.SProcessInstanceNotFoundException</value>-->
+                <!--<value>org.kireibpm.engine.business.data.SBusinessDataNotFoundException</value>-->
+                <!--<value>org.kireibpm.engine.core.connector.exception.SConnectorInstanceNotFoundException</value>-->
             </list>
         </constructor-arg>
         <constructor-arg name="exceptionClassesToNotRetry">
             <list>
                 <!-- Will not retry issues coming from extensions like connectors -->
-                <value>org.bonitasoft.engine.connector.exception.SConnectorException</value>
+                <value>org.kireibpm.engine.connector.exception.SConnectorException</value>
             </list>
         </constructor-arg>
     </bean>
 
 
-    <bean id="refBusinessDataRetriever" class="org.bonitasoft.engine.business.data.RefBusinessDataRetriever">
+    <bean id="refBusinessDataRetriever" class="org.kireibpm.engine.business.data.RefBusinessDataRetriever">
         <constructor-arg name="refBusinessDataService" ref="refBusinessDataService" />
         <constructor-arg name="flowNodeInstanceService" ref="activityInstanceService" />
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
     </bean>
 
-    <bean id="updateDataRefAction" class="org.bonitasoft.engine.operation.UpdateDataRefAction">
+    <bean id="updateDataRefAction" class="org.kireibpm.engine.operation.UpdateDataRefAction">
         <constructor-arg name="refBusinessDataService" ref="refBusinessDataService" />
         <constructor-arg name="refBusinessDataRetriever" ref="refBusinessDataRetriever" />
     </bean>
 
 
-    <bean id="mergeEntityAction" class="org.bonitasoft.engine.operation.MergeEntityAction">
+    <bean id="mergeEntityAction" class="org.kireibpm.engine.operation.MergeEntityAction">
         <constructor-arg name="repository" ref="businessDataRepository" />
 
     </bean>
 
-    <bean id="entitiesActionsExecutor" class="org.bonitasoft.engine.operation.EntitiesActionsExecutor" />
+    <bean id="entitiesActionsExecutor" class="org.kireibpm.engine.operation.EntitiesActionsExecutor" />
 
 
-    <bean id="actorMappingService" class="org.bonitasoft.engine.actor.mapping.impl.ActorMappingServiceImpl">
+    <bean id="actorMappingService" class="org.kireibpm.engine.actor.mapping.impl.ActorMappingServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="eventService" ref="platformEventService" />
@@ -1721,11 +1721,11 @@
     </bean>
 
 
-    <bean id="userFilterService" class="org.bonitasoft.engine.userfilter.UserFilterServiceDecorator">
+    <bean id="userFilterService" class="org.kireibpm.engine.userfilter.UserFilterServiceDecorator">
         <constructor-arg name="userFilterService" ref="userFilterServiceSub" />
     </bean>
 
-    <bean id="userFilterServiceSub" class="org.bonitasoft.engine.core.filter.impl.UserFilterServiceImpl">
+    <bean id="userFilterServiceSub" class="org.kireibpm.engine.core.filter.impl.UserFilterServiceImpl">
         <constructor-arg name="connectorExecutor" ref="connectorExecutor" />
         <constructor-arg name="processResourcesService" ref="processResourcesService" />
         <constructor-arg name="expressionResolverService" ref="expressionResolverService" />
@@ -1773,7 +1773,7 @@
         </property>
     </bean>
 
-    <bean id="timeTracker" class="org.bonitasoft.engine.tracking.TimeTracker">
+    <bean id="timeTracker" class="org.kireibpm.engine.tracking.TimeTracker">
         <constructor-arg name="startTracking" value="${bonita.tenant.timetracker.startTracking}" />
         <constructor-arg name="flushEventListeners" ref="flushEventListeners" />
         <constructor-arg name="maxSize" value="${bonita.tenant.timetracker.maxSize}" />
@@ -1782,19 +1782,19 @@
         <constructor-arg name="activatedRecords" ref="activatedRecords" />
     </bean>
 
-    <bean id="csvFlushEventListener" class="org.bonitasoft.engine.tracking.csv.CSVFlushEventListener">
+    <bean id="csvFlushEventListener" class="org.kireibpm.engine.tracking.csv.CSVFlushEventListener">
         <constructor-arg name="activateAtStart" value="${bonita.tenant.timetracker.csv.activateAtStart}" />
         <constructor-arg name="outputFolder" value="${bonita.tenant.timetracker.csv.folder}" />
         <constructor-arg name="csvSeparator" value="${bonita.tenant.timetracker.csv.separator}" />
     </bean>
 
-    <bean id="memoryFlushEventListener" class="org.bonitasoft.engine.tracking.memory.MemoryFlushEventListener">
+    <bean id="memoryFlushEventListener" class="org.kireibpm.engine.tracking.memory.MemoryFlushEventListener">
         <constructor-arg name="activateAtStart" value="${bonita.tenant.timetracker.memory.activateAtStart}" />
         <constructor-arg name="maxSize" value="${bonita.tenant.timetracker.memory.maxSize}" />
     </bean>
 
     <task:scheduled-tasks scheduler="internalTasksScheduler">
-        <task:scheduled ref="sessionService" method="cleanInvalidSessions" cron="${org.bonitasoft.engine.clean.invalid.sessions.cron:0 0 */2 * * ?}" />
+        <task:scheduled ref="sessionService" method="cleanInvalidSessions" cron="${org.kireibpm.engine.clean.invalid.sessions.cron:0 0 */2 * * ?}" />
     </task:scheduled-tasks>
     <task:annotation-driven />
 
@@ -1802,7 +1802,7 @@
 
 
     <bean id="supervisorMappingService"
-          class="org.bonitasoft.engine.supervisor.mapping.impl.SupervisorMappingServiceImpl">
+          class="org.kireibpm.engine.supervisor.mapping.impl.SupervisorMappingServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="eventService" ref="platformEventService" />
@@ -1810,26 +1810,26 @@
     </bean>
 
 
-    <bean id="profileService" class="org.bonitasoft.engine.profile.impl.ProfileServiceImpl">
+    <bean id="profileService" class="org.kireibpm.engine.profile.impl.ProfileServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="queriableLoggerService" ref="queriableLoggerService" />
         <constructor-arg name="sessionService" ref="sessionService" />
     </bean>
 
-    <bean id="profilesParser" class="org.bonitasoft.engine.profile.ProfilesParser">
+    <bean id="profilesParser" class="org.kireibpm.engine.profile.ProfilesParser">
     </bean>
 
 
     <bean id="activityInstanceService"
-          class="org.bonitasoft.engine.core.process.instance.impl.ActivityInstanceServiceImpl">
+          class="org.kireibpm.engine.core.process.instance.impl.ActivityInstanceServiceImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="archiveService" ref="archiveService" />
     </bean>
 
     <bean id="processInstanceService"
-          class="org.bonitasoft.engine.core.process.instance.impl.ProcessInstanceServiceImpl">
+          class="org.kireibpm.engine.core.process.instance.impl.ProcessInstanceServiceImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="persistenceRead" ref="persistenceService" />
         <constructor-arg name="activityService" ref="activityInstanceService" />
@@ -1844,14 +1844,14 @@
         <constructor-arg name="contractDataService" ref="contractDataService" />
     </bean>
     <bean id="gatewayInstanceService"
-          class="org.bonitasoft.engine.core.process.instance.impl.GatewayInstanceServiceImpl">
+          class="org.kireibpm.engine.core.process.instance.impl.GatewayInstanceServiceImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="persistenceRead" ref="persistenceService" />
         <constructor-arg name="flowNodeInstanceService" ref="activityInstanceService" />
     </bean>
 
     <bean id="eventInstanceRepository"
-          class="org.bonitasoft.engine.core.process.instance.event.impl.EventInstanceRepositoryImpl">
+          class="org.kireibpm.engine.core.process.instance.event.impl.EventInstanceRepositoryImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="eventService" ref="platformEventService" />
         <constructor-arg name="persistenceService" ref="persistenceService" />
@@ -1859,7 +1859,7 @@
     </bean>
 
     <bean id="eventInstanceService"
-          class="org.bonitasoft.engine.core.process.instance.event.impl.EventInstanceServiceImpl">
+          class="org.kireibpm.engine.core.process.instance.event.impl.EventInstanceServiceImpl">
         <constructor-arg name="eventInstanceRepository" ref="eventInstanceRepository" />
         <constructor-arg name="meterRegistry" ref="meterRegistry" />
         <constructor-arg name="tenantId" value="${tenantId}" />
@@ -1867,7 +1867,7 @@
 
 
     <bean id="refBusinessDataService"
-          class="org.bonitasoft.engine.core.process.instance.impl.RefBusinessDataServiceImpl">
+          class="org.kireibpm.engine.core.process.instance.impl.RefBusinessDataServiceImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="persistenceRead" ref="persistenceService" />
         <constructor-arg name="eventService" ref="platformEventService" />
@@ -1876,7 +1876,7 @@
     </bean>
 
     <bean id="processDefinitionService"
-          class="org.bonitasoft.engine.core.process.definition.ProcessDefinitionServiceImpl">
+          class="org.kireibpm.engine.core.process.definition.ProcessDefinitionServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="sessionService" ref="sessionService" />
@@ -1884,7 +1884,7 @@
     </bean>
 
 
-    <bean id="commentService" class="org.bonitasoft.engine.core.process.comment.api.impl.SCommentServiceImpl">
+    <bean id="commentService" class="org.kireibpm.engine.core.process.comment.api.impl.SCommentServiceImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="sessionService" ref="sessionService" />
         <constructor-arg name="persistenceService" ref="persistenceService" />
@@ -1897,12 +1897,12 @@
     </bean>
 
     <bean id="apiExtensionPageServiceListener"
-          class="org.bonitasoft.engine.page.impl.ApiExtensionPageServiceListenerImpl">
+          class="org.kireibpm.engine.page.impl.ApiExtensionPageServiceListenerImpl">
         <constructor-arg name="pageMappingService" ref="pageMappingService" />
     </bean>
 
     <bean id="genericAuthenticationServiceAccessor"
-          class="org.bonitasoft.engine.authentication.GenericAuthenticationServiceAccessor">
+          class="org.kireibpm.engine.authentication.GenericAuthenticationServiceAccessor">
         <constructor-arg ref="${authentication.service.ref.name:authenticationService}" />
     </bean>
 
@@ -1910,72 +1910,72 @@
     <alias name="${authentication.service.ref.name:authenticationService}" alias="entryPointAuthenticationService"  />
 
     <bean id="externalIdentityMappingService"
-          class="org.bonitasoft.engine.external.identity.mapping.impl.ExternalIdentityMappingServiceImpl">
+          class="org.kireibpm.engine.external.identity.mapping.impl.ExternalIdentityMappingServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="queriableLoggerService" ref="queriableLoggerService" />
     </bean>
 
     <bean id="expressionResolverService"
-          class="org.bonitasoft.engine.core.expression.control.api.impl.ExpressionResolverServiceImpl">
+          class="org.kireibpm.engine.core.expression.control.api.impl.ExpressionResolverServiceImpl">
         <constructor-arg name="expressionService" ref="expressionService" />
         <constructor-arg name="processDefinitionService" ref="processDefinitionService" />
         <constructor-arg name="timeTracker" ref="timeTracker" />
     </bean>
 
-    <bean id="documentService" class="org.bonitasoft.engine.core.document.api.impl.DocumentServiceImpl">
+    <bean id="documentService" class="org.kireibpm.engine.core.document.api.impl.DocumentServiceImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="urlProvider" ref="documentURLProvider" />
         <constructor-arg name="archiveService" ref="archiveService" />
     </bean>
 
-    <bean id="documentHelper" class="org.bonitasoft.engine.core.document.api.impl.DocumentHelper">
+    <bean id="documentHelper" class="org.kireibpm.engine.core.document.api.impl.DocumentHelper">
         <constructor-arg name="documentService" ref="documentService" />
         <constructor-arg name="processDefinitionService" ref="processDefinitionService" />
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
     </bean>
 
     <bean name="documentURLProvider"
-          class="org.bonitasoft.engine.core.document.api.impl.SDocumentDownloadURLProviderImpl">
+          class="org.kireibpm.engine.core.document.api.impl.SDocumentDownloadURLProviderImpl">
         <constructor-arg name="servletUrl" value="${document.servlet.url}" />
     </bean>
 
-    <bean id="dependencyService" class="org.bonitasoft.engine.dependency.impl.TenantDependencyService">
+    <bean id="dependencyService" class="org.kireibpm.engine.dependency.impl.TenantDependencyService">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="queriableLoggerService" ref="queriableLoggerService" />
     </bean>
 
-    <bean class="org.bonitasoft.engine.dependency.impl.DependencyServiceRegistrator" init-method="registerDependencyService">
+    <bean class="org.kireibpm.engine.dependency.impl.DependencyServiceRegistrator" init-method="registerDependencyService">
         <constructor-arg name="tenantDependencyService" ref="dependencyService" />
         <constructor-arg name="tenantId" value="${tenantId}" />
     </bean>
 
-    <bean id="transientDataService" class="org.bonitasoft.engine.core.data.instance.impl.TransientDataServiceImpl">
+    <bean id="transientDataService" class="org.kireibpm.engine.core.data.instance.impl.TransientDataServiceImpl">
         <constructor-arg name="expressionResolverService" ref="expressionResolverService" />
         <constructor-arg name="flowNodeInstanceService" ref="activityInstanceService" />
         <constructor-arg name="processDefinitionService" ref="processDefinitionService" />
     </bean>
 
     <bean id="transientDataExpressionExecutorStrategy"
-          class="org.bonitasoft.engine.core.data.instance.impl.TransientDataExpressionExecutorStrategy"
+          class="org.kireibpm.engine.core.data.instance.impl.TransientDataExpressionExecutorStrategy"
           autowire="byType">
         <constructor-arg name="transientDataService" ref="transientDataService" />
     </bean>
 
-    <bean id="dataInstanceService" class="org.bonitasoft.engine.data.instance.api.impl.DataInstanceServiceImpl">
+    <bean id="dataInstanceService" class="org.kireibpm.engine.data.instance.api.impl.DataInstanceServiceImpl">
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="archiveService" ref="archiveService" />
     </bean>
 
-    <bean id="dataExpressionExecutorStrategy" class="org.bonitasoft.engine.expression.DataExpressionExecutorStrategy">
+    <bean id="dataExpressionExecutorStrategy" class="org.kireibpm.engine.expression.DataExpressionExecutorStrategy">
         <constructor-arg name="dataService" ref="dataInstanceService" />
         <constructor-arg name="parentContainerResolver" ref="parentContainerResolver" />
     </bean>
 
-    <bean id="connectorServiceSub" class="org.bonitasoft.engine.core.connector.impl.ConnectorServiceImpl">
+    <bean id="connectorServiceSub" class="org.kireibpm.engine.core.connector.impl.ConnectorServiceImpl">
         <constructor-arg name="connectorExecutor" ref="connectorExecutor" />
         <constructor-arg name="expressionResolverService" ref="expressionResolverService" />
         <constructor-arg name="operationService" ref="operationService" />
@@ -1984,21 +1984,21 @@
         <constructor-arg name="processResourcesService" ref="processResourcesService" />
     </bean>
 
-    <bean id="connectorService" class="org.bonitasoft.engine.connector.ConnectorServiceDecorator">
+    <bean id="connectorService" class="org.kireibpm.engine.connector.ConnectorServiceDecorator">
         <constructor-arg name="connectorService" ref="connectorServiceSub" />
     </bean>
 
-    <bean id="connectorTimeExecutionLogger" class="org.bonitasoft.engine.core.connector.impl.ConnectorExecutionTimeLogger">
+    <bean id="connectorTimeExecutionLogger" class="org.kireibpm.engine.core.connector.impl.ConnectorExecutionTimeLogger">
         <constructor-arg name="warnWhenLongerThanMillis" value="${bonita.tenant.connector.warnWhenLongerThanMillis}" />
     </bean>
 
-    <bean id="connectorInstanceService" class="org.bonitasoft.engine.core.connector.impl.ConnectorInstanceServiceImpl">
+    <bean id="connectorInstanceService" class="org.kireibpm.engine.core.connector.impl.ConnectorInstanceServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="archiveService" ref="archiveService" />
     </bean>
 
-    <bean id="categoryService" class="org.bonitasoft.engine.core.category.impl.CategoryServiceImpl">
+    <bean id="categoryService" class="org.kireibpm.engine.core.category.impl.CategoryServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="eventService" ref="platformEventService" />
@@ -2006,7 +2006,7 @@
         <constructor-arg name="queriableLoggerService" ref="queriableLoggerService" />
     </bean>
 
-    <bean id="connectorCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="connectorCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="CONNECTOR" />
         <property name="maxElementsInMemory" value="${bonita.tenant.cache.connector.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.tenant.cache.connector.inMemoryOnly}" />
@@ -2019,7 +2019,7 @@
         <property name="readIntensive" value="${bonita.tenant.cache.connector.readIntensive}" />
     </bean>
 
-    <bean id="processDefinitionCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="processDefinitionCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="_PROCESSDEF" />
         <property name="maxElementsInMemory" value="${bonita.tenant.cache.processdef.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.tenant.cache.processdef.inMemoryOnly}" />
@@ -2033,7 +2033,7 @@
     </bean>
 
 
-    <bean id="parameterCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="parameterCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="parameters" />
         <property name="maxElementsInMemory" value="${bonita.tenant.cache.parameter.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.tenant.cache.parameter.inMemoryOnly}" />
@@ -2046,7 +2046,7 @@
         <property name="readIntensive" value="${bonita.tenant.cache.parameter.readIntensive}" />
     </bean>
 
-    <bean id="userFilterCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="userFilterCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="USER_FILTER" />
         <property name="maxElementsInMemory" value="${bonita.tenant.cache.userfilter.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.tenant.cache.userfilter.inMemoryOnly}" />
@@ -2059,7 +2059,7 @@
         <property name="readIntensive" value="${bonita.tenant.cache.userfilter.readIntensive}" />
     </bean>
 
-    <bean id="groovyScriptCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="groovyScriptCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="GROOVY_SCRIPT_CACHE_NAME" />
         <property name="maxElementsInMemory" value="${bonita.tenant.cache.groovy.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.tenant.cache.groovy.inMemoryOnly}" />
@@ -2072,7 +2072,7 @@
         <property name="readIntensive" value="${bonita.tenant.cache.groovy.readIntensive}" />
     </bean>
 
-    <bean id="transientDataCacheConfig" class="org.bonitasoft.engine.cache.CacheConfiguration">
+    <bean id="transientDataCacheConfig" class="org.kireibpm.engine.cache.CacheConfiguration">
         <property name="name" value="transient_data" />
         <property name="maxElementsInMemory" value="${bonita.tenant.cache.transientdata.maxElementsInMemory}" />
         <property name="inMemoryOnly" value="${bonita.tenant.cache.transientdata.inMemoryOnly}" />
@@ -2093,7 +2093,7 @@
         <property name="jndiName" value="${bdm.notmanageddatasource.jndi.path}" />
     </bean>
 
-    <bean id="businessDataRepository" class="org.bonitasoft.engine.business.data.impl.JPABusinessDataRepositoryImpl">
+    <bean id="businessDataRepository" class="org.kireibpm.engine.business.data.impl.JPABusinessDataRepositoryImpl">
         <constructor-arg name="transactionService" ref="transactionService" />
         <constructor-arg name="businessDataModelRepository" ref="businessDataModelRepository" />
         <constructor-arg name="configuration">
@@ -2125,7 +2125,7 @@
     </bean>
 
 
-    <bean id="schemaManager" class="org.bonitasoft.engine.business.data.impl.SchemaManagerUpdate">
+    <bean id="schemaManager" class="org.kireibpm.engine.business.data.impl.SchemaManagerUpdate">
         <constructor-arg name="configuration">
             <map>
                 <!-- to prevent Hibernate 5 from changing its way of managing ID generation: -->
@@ -2150,7 +2150,7 @@
         </constructor-arg>
     </bean>
 
-    <bean id="typeConverterUtil" class="org.bonitasoft.engine.commons.TypeConverterUtil">
+    <bean id="typeConverterUtil" class="org.kireibpm.engine.commons.TypeConverterUtil">
         <constructor-arg name="datePatterns" type="java.lang.String[]">
             <list>
                 <value>yyyy-MM-dd</value>
@@ -2162,13 +2162,13 @@
         </constructor-arg>
     </bean>
 
-    <bean id="businessDataReloader" class="org.bonitasoft.engine.business.data.impl.BusinessDataReloader">
+    <bean id="businessDataReloader" class="org.kireibpm.engine.business.data.impl.BusinessDataReloader">
         <constructor-arg name="businessDataRepository" ref="businessDataRepository" />
     </bean>
 
-    <bean id="countQueryProvider" class="org.bonitasoft.engine.business.data.impl.CountQueryProvider" />
+    <bean id="countQueryProvider" class="org.kireibpm.engine.business.data.impl.CountQueryProvider" />
 
-    <bean id="businessDataService" class="org.bonitasoft.engine.business.data.impl.BusinessDataServiceImpl">
+    <bean id="businessDataService" class="org.kireibpm.engine.business.data.impl.BusinessDataServiceImpl">
         <constructor-arg name="businessDataRepository" ref="businessDataRepository" />
         <constructor-arg name="businessDataModelRepository" ref="businessDataModelRepository" />
         <constructor-arg name="typeConverterUtil" ref="typeConverterUtil" />
@@ -2176,20 +2176,20 @@
         <constructor-arg name="countQueryProvider" ref="countQueryProvider" />
     </bean>
 
-    <bean id="archivingStrategy" class="org.bonitasoft.engine.archive.impl.DefaultArchivingStrategy">
+    <bean id="archivingStrategy" class="org.kireibpm.engine.archive.impl.DefaultArchivingStrategy">
         <constructor-arg name="additionalConfiguration" ref="archivingStrategyAdditionalConfiguration" />
     </bean>
 
     <util:map id="archivingStrategyAdditionalConfiguration">
     </util:map>
 
-    <bean id="archiveService" class="org.bonitasoft.engine.archive.impl.ArchiveServiceImpl">
+    <bean id="archiveService" class="org.kireibpm.engine.archive.impl.ArchiveServiceImpl">
         <constructor-arg name="definitiveArchivePersistenceService" ref="persistenceService" />
         <constructor-arg name="archivingStrategy" ref="archivingStrategy" />
         <constructor-arg ref="transactionService" />
     </bean>
 
-    <bean id="contractDataService" class="org.bonitasoft.engine.core.contract.data.ContractDataServiceImpl">
+    <bean id="contractDataService" class="org.kireibpm.engine.core.contract.data.ContractDataServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="queriableLoggerService" ref="queriableLoggerService" />
@@ -2197,7 +2197,7 @@
     </bean>
 
 
-    <bean id="formMappingService" class="org.bonitasoft.engine.core.form.impl.FormMappingServiceImpl">
+    <bean id="formMappingService" class="org.kireibpm.engine.core.form.impl.FormMappingServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="sessionService" ref="sessionService" />
@@ -2205,18 +2205,18 @@
         <constructor-arg name="pageService" ref="pageService" />
         <constructor-arg name="formMappingKeyGenerator" ref="formMappingKeyGenerator" />
         <constructor-arg name="externalUrlAdapter">
-            <util:constant static-field="org.bonitasoft.engine.page.URLAdapterConstants.EXTERNAL_URL_ADAPTER" />
+            <util:constant static-field="org.kireibpm.engine.page.URLAdapterConstants.EXTERNAL_URL_ADAPTER" />
         </constructor-arg>
         <constructor-arg name="legacyUrlAdapter">
-            <util:constant static-field="org.bonitasoft.engine.page.URLAdapterConstants.LEGACY_URL_ADAPTER" />
+            <util:constant static-field="org.kireibpm.engine.page.URLAdapterConstants.LEGACY_URL_ADAPTER" />
         </constructor-arg>
         <constructor-arg name="queriableLoggerService" ref="queriableLoggerService" />
         <constructor-arg name="authorizationRuleMapping" ref="${bonita.tenant.authorization.rule.mapping}" />
     </bean>
 
-    <bean id="defaultAuthorizationRuleMapping" class="org.bonitasoft.engine.core.form.impl.AuthorizationRuleMappingImpl" />
+    <bean id="defaultAuthorizationRuleMapping" class="org.kireibpm.engine.core.form.impl.AuthorizationRuleMappingImpl" />
 
-    <bean id="queriableLoggerService" class="org.bonitasoft.engine.services.impl.QueriableLoggerImpl">
+    <bean id="queriableLoggerService" class="org.kireibpm.engine.services.impl.QueriableLoggerImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="loggerStrategy" ref="queriableLoggerStrategy" />
         <constructor-arg name="sessionProvider" ref="queriableLogSessionProvider" />
@@ -2224,75 +2224,75 @@
         <constructor-arg name="transactionService" ref="transactionService" />
     </bean>
 
-    <bean id="pageMappingService" class="org.bonitasoft.engine.page.impl.PageMappingServiceImpl">
+    <bean id="pageMappingService" class="org.kireibpm.engine.page.impl.PageMappingServiceImpl">
         <constructor-arg name="persistenceService" ref="persistenceService" />
         <constructor-arg name="recorder" ref="tenantRecorderSync" />
         <constructor-arg name="sessionService" ref="sessionService" />
     </bean>
 
-    <bean id="urlAdapterInjector" class="org.bonitasoft.engine.page.impl.UrlAdapterInjector" autowire="byType"
+    <bean id="urlAdapterInjector" class="org.kireibpm.engine.page.impl.UrlAdapterInjector" autowire="byType"
           init-method="injectUrlAdapters">
         <constructor-arg name="pageMappingService" ref="pageMappingService" />
     </bean>
 
-    <bean id="authorizationRulesInjector" class="org.bonitasoft.engine.page.impl.AuthorizationRulesInjector"
+    <bean id="authorizationRulesInjector" class="org.kireibpm.engine.page.impl.AuthorizationRulesInjector"
           autowire="byType" init-method="injectAuthorizationRules">
         <constructor-arg name="pageMappingService" ref="pageMappingService" />
     </bean>
 
-    <bean id="taskInvolvementDelegate" class="org.bonitasoft.engine.api.impl.TaskInvolvementDelegate" />
+    <bean id="taskInvolvementDelegate" class="org.kireibpm.engine.api.impl.TaskInvolvementDelegate" />
 
-    <bean id="processInvolvementDelegate" class="org.bonitasoft.engine.api.impl.ProcessInvolvementDelegate" />
+    <bean id="processInvolvementDelegate" class="org.kireibpm.engine.api.impl.ProcessInvolvementDelegate" />
 
     <!-- Authorization rules to register -->
-    <bean id="isAdmin" class="org.bonitasoft.engine.page.IsAdminRule">
+    <bean id="isAdmin" class="org.kireibpm.engine.page.IsAdminRule">
         <constructor-arg name="sessionService" ref="sessionService" />
     </bean>
 
-    <bean id="isProcessOwner" class="org.bonitasoft.engine.page.IsProcessOwnerRule">
+    <bean id="isProcessOwner" class="org.kireibpm.engine.page.IsProcessOwnerRule">
         <constructor-arg name="sessionService" ref="sessionService" />
         <constructor-arg name="formMappingService" ref="formMappingService" />
         <constructor-arg name="supervisorMappingService" ref="supervisorMappingService" />
     </bean>
-    <bean id="isTaskAvailableForUser" class="org.bonitasoft.engine.page.IsTaskAvailableForUserRule">
+    <bean id="isTaskAvailableForUser" class="org.kireibpm.engine.page.IsTaskAvailableForUserRule">
         <constructor-arg name="sessionService" ref="sessionService" />
         <constructor-arg name="activityInstanceService" ref="activityInstanceService" />
     </bean>
-    <bean id="isActorInitiatorRule" class="org.bonitasoft.engine.page.IsActorInitiatorRule">
+    <bean id="isActorInitiatorRule" class="org.kireibpm.engine.page.IsActorInitiatorRule">
         <constructor-arg name="sessionService" ref="sessionService" />
         <constructor-arg name="formMappingService" ref="formMappingService" />
         <constructor-arg name="actorMappingService" ref="actorMappingService" />
     </bean>
-    <bean id="isProcessInitiator" class="org.bonitasoft.engine.page.IsProcessInitiatorRule">
+    <bean id="isProcessInitiator" class="org.kireibpm.engine.page.IsProcessInitiatorRule">
         <constructor-arg name="sessionService" ref="sessionService" />
         <constructor-arg name="processInvolvementDelegate" ref="processInvolvementDelegate" />
     </bean>
-    <bean id="isTaskPerformer" class="org.bonitasoft.engine.page.IsTaskPerformerRule">
+    <bean id="isTaskPerformer" class="org.kireibpm.engine.page.IsTaskPerformerRule">
         <constructor-arg name="sessionService" ref="sessionService" />
         <constructor-arg name="taskInvolvementDelegate" ref="taskInvolvementDelegate" />
     </bean>
-    <bean id="isInvolvedInProcessInstance" class="org.bonitasoft.engine.page.IsInvolvedInProcessInstanceRule">
+    <bean id="isInvolvedInProcessInstance" class="org.kireibpm.engine.page.IsInvolvedInProcessInstanceRule">
         <constructor-arg name="sessionService" ref="sessionService" />
         <constructor-arg name="taskInvolvementDelegate" ref="taskInvolvementDelegate" />
     </bean>
 
 
     <bean id="formMappingKeyGenerator"
-          class="org.bonitasoft.engine.core.form.impl.FormMappingKeyGeneratorImpl">
+          class="org.kireibpm.engine.core.form.impl.FormMappingKeyGeneratorImpl">
         <constructor-arg name="processDefinitionService"
                          ref="processDefinitionService" />
     </bean>
-    <bean class="org.bonitasoft.engine.core.form.LegacyURLAdapter">
+    <bean class="org.kireibpm.engine.core.form.LegacyURLAdapter">
         <constructor-arg name="processDefinitionService" ref="processDefinitionService" />
         <constructor-arg name="formMappingService" ref="formMappingService" />
     </bean>
 
-    <bean id="externalUrlAdapter" class="org.bonitasoft.engine.core.form.ExternalURLAdapter" />
+    <bean id="externalUrlAdapter" class="org.kireibpm.engine.core.form.ExternalURLAdapter" />
 
-    <bean id="engineClock" class="org.bonitasoft.engine.commons.time.DefaultEngineClock" />
+    <bean id="engineClock" class="org.kireibpm.engine.commons.time.DefaultEngineClock" />
 
 
-    <bean id="bpmArchiverService" class="org.bonitasoft.engine.execution.archive.BPMArchiverService">
+    <bean id="bpmArchiverService" class="org.kireibpm.engine.execution.archive.BPMArchiverService">
         <constructor-arg name="archiveService" ref="archiveService" />
         <constructor-arg name="processInstanceService" ref="processInstanceService" />
         <constructor-arg name="documentService" ref="documentService" />

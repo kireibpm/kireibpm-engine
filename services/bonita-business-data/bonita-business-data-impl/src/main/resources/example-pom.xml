@@ -27,7 +27,7 @@
             <systemPath>${basedir}/bdm-model.jar</systemPath>
         </dependency>
         <dependency>
-            <groupId>org.bonitasoft.engine</groupId>
+            <groupId>org.kireibpm.engine</groupId>
             <artifactId>bonita-client</artifactId>
             <version>${bonita.version}</version>
         </dependency>

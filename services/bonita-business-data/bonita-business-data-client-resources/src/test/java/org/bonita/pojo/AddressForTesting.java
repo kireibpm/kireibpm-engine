@@ -32,7 +32,7 @@ import javax.persistence.Version;
         @NamedQuery(name = "Address.find", query = "SELECT a\nFROM Address a\nORDER BY a.persistenceId"),
         @NamedQuery(name = "Address.findAddressesByEmployeePersistenceId", query = "SELECT e.addresses\nFROM Employee e\nWHERE e.persistenceId= :persistenceId")
 })
-public class AddressForTesting implements org.bonitasoft.engine.bdm.Entity {
+public class AddressForTesting implements org.kireibpm.engine.bdm.Entity {
 
     private static final long serialVersionUID = 1L;
 

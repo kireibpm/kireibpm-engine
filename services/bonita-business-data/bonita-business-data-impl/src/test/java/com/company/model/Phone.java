@@ -32,7 +32,7 @@ import javax.persistence.Version;
         @NamedQuery(name = "Phone.find", query = "SELECT p\nFROM Phone p\nORDER BY p.persistenceId")
 })
 public class Phone
-        implements org.bonitasoft.engine.bdm.Entity {
+        implements org.kireibpm.engine.bdm.Entity {
 
     @Id
     @GeneratedValue

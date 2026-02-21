@@ -25,7 +25,7 @@ import javax.persistence.OrderColumn;
 import javax.persistence.Table;
 import javax.persistence.Version;
 
-import org.bonitasoft.engine.bdm.Entity;
+import org.kireibpm.engine.bdm.Entity;
 
 /**
  *

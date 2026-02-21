@@ -1,11 +1,11 @@
-package org.bonitasoft.test.page
+package org.kireibpm.test.page
 
 import javax.servlet.http.HttpServletRequest
 
-import org.bonitasoft.web.extension.rest.RestAPIContext
-import org.bonitasoft.web.extension.rest.RestApiController
-import org.bonitasoft.web.extension.rest.RestApiResponse
-import org.bonitasoft.web.extension.rest.RestApiResponseBuilder
+import org.kireibpm.web.extension.rest.RestAPIContext
+import org.kireibpm.web.extension.rest.RestApiController
+import org.kireibpm.web.extension.rest.RestApiResponse
+import org.kireibpm.web.extension.rest.RestApiResponseBuilder
 
 class IndexRestApi implements RestApiController {
 

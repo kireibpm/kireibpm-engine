@@ -26,13 +26,13 @@
     <!-- No Cache Filter -->
     <filter>
         <filter-name>NoCacheFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.filter.NoCacheFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.filter.NoCacheFilter</filter-class>
     </filter>
     
     <!-- Security Filters -->
     <filter>
         <filter-name>FrameSecurityFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.login.filter.FrameSecurityFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.login.filter.FrameSecurityFilter</filter-class>
         <init-param>
             <param-name>X-Frame-Options</param-name>
             <param-value>SAMEORIGIN</param-value>
@@ -51,7 +51,7 @@
     </filter>
     <filter>
         <filter-name>ContentTypeSecurityFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.login.filter.ContentTypeSecurityFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.login.filter.ContentTypeSecurityFilter</filter-class>
         <init-param>
             <param-name>X-Content-Type-Options</param-name>
             <param-value>nosniff</param-value>
@@ -68,7 +68,7 @@
     <!--Rest filter -->
     <filter>
         <filter-name>RestAPIAuthorizationFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.login.filter.RestAPIAuthorizationFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.login.filter.RestAPIAuthorizationFilter</filter-class>
         <!--
             We need to let a set of URL accessible in order to serve the translations
             The excludePattern default value is the one commented out bellow, but you can uncomment it and add new patterns if you need to
@@ -80,7 +80,7 @@
     </filter>
     <filter>
         <filter-name>RestAPIAuthorizationFilterToolkit</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.login.filter.RestAPIAuthorizationFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.login.filter.RestAPIAuthorizationFilter</filter-class>
         <!--
             We need to let a set of URL accessible in order to serve the translations
             The excludePattern default value is the one commented out bellow, but you can uncomment it and add new patterns if you need to
@@ -93,12 +93,12 @@
     <!-- Token Filter -->
     <filter>
         <filter-name>TokenGeneratorFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.login.filter.TokenGeneratorFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.login.filter.TokenGeneratorFilter</filter-class>
     </filter>
     <!-- Token Validator Filter -->
     <filter>
         <filter-name>TokenValidatorFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.login.filter.TokenValidatorFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.login.filter.TokenValidatorFilter</filter-class>
         <!--
             We need to let a set of URL accessible in order to handle the translations on the login page and token request
             The excludePattern default value is the one commented out bellow, but you can uncomment it and add new patterns if you need to
@@ -110,7 +110,7 @@
     </filter>
     <filter>
         <filter-name>AuthenticationFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.login.filter.AuthenticationFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.login.filter.AuthenticationFilter</filter-class>
         <!--
             The AuthenticationFilter check credentials when access is requested
             However, to ensure authentication redirect and/or error handling works properly,
@@ -129,12 +129,12 @@
     <!-- Sanitize filter to prevent code injection -->
     <filter>
         <filter-name>SanitizerFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.filter.SanitizerFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.filter.SanitizerFilter</filter-class>
     </filter>
     <!-- Cache Filter -->
     <filter>
         <filter-name>CacheFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.filter.CacheFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.filter.CacheFilter</filter-class>
         <init-param>
             <param-name>duration</param-name>
             <param-value>36000</param-value>
@@ -155,7 +155,7 @@
 
     <filter>
         <filter-name>CustomPageCacheFilter</filter-name>
-        <filter-class>org.bonitasoft.console.common.server.filter.CacheFilter</filter-class>
+        <filter-class>org.kireibpm.console.common.server.filter.CacheFilter</filter-class>
         <init-param>
             <param-name>duration</param-name>
             <param-value>36000</param-value>
@@ -328,29 +328,29 @@
     <!-- Platform and tenant listeners -->
     <!-- For Apps containing the engine server -->
     <listener>
-        <listener-class>org.bonitasoft.engine.api.internal.servlet.EngineInitializerListener</listener-class>
+        <listener-class>org.kireibpm.engine.api.internal.servlet.EngineInitializerListener</listener-class>
     </listener>
     <listener>
-        <listener-class>org.bonitasoft.console.common.server.servlet.PlatformTenantListener</listener-class>
+        <listener-class>org.kireibpm.console.common.server.servlet.PlatformTenantListener</listener-class>
     </listener>
 
     <servlet>
         <servlet-name>errorPageServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.ErrorPageServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.ErrorPageServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>BonitaRestAPIServlet</servlet-name>
-        <servlet-class>org.bonitasoft.web.rest.server.BonitaRestAPIServlet</servlet-class>
+        <servlet-class>org.kireibpm.web.rest.server.BonitaRestAPIServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>RestletServlet</servlet-name>
-        <servlet-class>org.bonitasoft.web.rest.server.BonitaRestletApplicationServlet</servlet-class>
+        <servlet-class>org.kireibpm.web.rest.server.BonitaRestletApplicationServlet</servlet-class>
     </servlet>
     <!-- Restlet servlet needs its own declaration for each URL pattern otherwise, only the first pattern works -->
     <servlet>
         <servlet-name>CustomPageRestletServlet</servlet-name>
-        <servlet-class>org.bonitasoft.web.rest.server.BonitaRestletApplicationServlet</servlet-class>
+        <servlet-class>org.kireibpm.web.rest.server.BonitaRestletApplicationServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>SpringRest</servlet-name>
@@ -361,18 +361,18 @@
         </init-param>
         <init-param>
             <param-name>contextConfigLocation</param-name>
-            <param-value>org.bonitasoft.web.rest.server.SpringWebConfiguration</param-value>
+            <param-value>org.kireibpm.web.rest.server.SpringWebConfiguration</param-value>
         </init-param>
         <load-on-startup>1</load-on-startup>
     </servlet>
     <servlet>
         <servlet-name>ConsoleServiceServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.server.ConsoleServiceServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.server.ConsoleServiceServlet</servlet-class>
     </servlet>
     <!-- Portal file upload servlets -->
     <servlet>
         <servlet-name>fileUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>CheckUploadedFileSize</param-name>
             <param-value>true</param-value>
@@ -380,7 +380,7 @@
     </servlet>
     <servlet>
         <servlet-name>formFileUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>ContentType</param-name>
             <param-value>json</param-value>
@@ -397,7 +397,7 @@
     <!-- @deprecated as of 9.0.0, Process should be created/updated at startup -->
     <servlet>
         <servlet-name>processUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>bar</param-value>
@@ -406,7 +406,7 @@
     <!-- @deprecated as of 9.0.0, Process should be created/updated at startup -->
     <servlet>
         <servlet-name>apiProcessUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>bar</param-value>
@@ -422,7 +422,7 @@
     </servlet>
     <servlet>
         <servlet-name>xmlUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>xml</param-value>
@@ -430,7 +430,7 @@
     </servlet>
     <servlet>
         <servlet-name>zipUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>zip</param-value>
@@ -438,7 +438,7 @@
     </servlet>
     <servlet>
         <servlet-name>imageUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>png,jpg,gif,jpeg,bmp,wbmp,tga</param-value>
@@ -450,7 +450,7 @@
     </servlet>
     <servlet>
         <servlet-name>apiImageUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.TenantFileUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>png,jpg,gif,jpeg,bmp,wbmp,tga</param-value>
@@ -471,53 +471,53 @@
 
     <servlet>
         <servlet-name>organizationIconServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.OrganizationIconServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.OrganizationIconServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>applicationIconServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.ApplicationIconServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.ApplicationIconServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>loginService</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.login.servlet.LoginServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.login.servlet.LoginServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>logoutService</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.login.servlet.LogoutServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.login.servlet.LogoutServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>platformLoginService</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.login.servlet.PlatformLoginServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.login.servlet.PlatformLoginServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>platformLogoutService</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.login.servlet.PlatformLogoutServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.login.servlet.PlatformLogoutServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>exportOrganizationServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.server.servlet.OrganizationExportServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.server.servlet.OrganizationExportServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>exportApplicationsServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.server.servlet.ApplicationsExportServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.server.servlet.ApplicationsExportServlet</servlet-class>
     </servlet>
 
     <!-- download -->
     <servlet>
         <servlet-name>deprecatedDocumentDownloadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.DocumentDownloadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.DocumentDownloadServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>documentDownload</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.DocumentDownloadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.DocumentDownloadServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>formsDocumentDownload</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.DocumentDownloadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.DocumentDownloadServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>formsDocumentImage</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.DocumentImageServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.DocumentImageServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>exportOrganizationServlet</servlet-name>
@@ -531,20 +531,20 @@
     </servlet-mapping>
     <servlet>
         <servlet-name>exportProcessActorsServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.server.servlet.ProcessActorsExportServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.server.servlet.ProcessActorsExportServlet</servlet-class>
     </servlet>
     <!-- Pages -->
     <servlet>
         <servlet-name>CustomPageServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.page.CustomPageServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.page.CustomPageServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>pageDownload</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.page.PageDownloadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.page.PageDownloadServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>pageUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.PageUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.PageUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>zip</param-value>
@@ -556,7 +556,7 @@
     </servlet>
     <servlet>
         <servlet-name>apiPageUploadServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.servlet.PageUploadServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.servlet.PageUploadServlet</servlet-class>
         <init-param>
             <param-name>SupportedExtensions</param-name>
             <param-value>zip</param-value>
@@ -574,24 +574,24 @@
     <!-- Forms -->
     <servlet>
         <servlet-name>ProcessFormServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.form.ProcessFormServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.form.ProcessFormServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>livingApplicationServlet</servlet-name>
-        <servlet-class>org.bonitasoft.livingapps.LivingApplicationServlet</servlet-class>
+        <servlet-class>org.kireibpm.livingapps.LivingApplicationServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>livingApplicationPageServlet</servlet-name>
-        <servlet-class>org.bonitasoft.livingapps.LivingApplicationPageServlet</servlet-class>
+        <servlet-class>org.kireibpm.livingapps.LivingApplicationPageServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>PageServlet</servlet-name>
-        <servlet-class>org.bonitasoft.console.common.server.page.PageServlet</servlet-class>
+        <servlet-class>org.kireibpm.console.common.server.page.PageServlet</servlet-class>
     </servlet>
     <!-- For engine HTTP API -->
     <servlet>
         <servlet-name>HttpAPIServlet</servlet-name>
-        <servlet-class>org.bonitasoft.engine.api.internal.servlet.HttpAPIServlet</servlet-class>
+        <servlet-class>org.kireibpm.engine.api.internal.servlet.HttpAPIServlet</servlet-class>
     </servlet>
 
     <servlet-mapping>

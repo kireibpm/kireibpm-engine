@@ -69,7 +69,7 @@ class ShadePlugin implements Plugin<Project> {
                 })
                 options.addStringOption('Xdoclint:none', '-quiet')
                 options.addBooleanOption("author", true)
-                // FIXME update studio test org.bonitasoft.studio.tests.engine.TestJavaDoc.testHasJavaDoc
+                // FIXME update studio test org.kireibpm.studio.tests.engine.TestJavaDoc.testHasJavaDoc
             }
             project.tasks.register("sourcesJar", Jar) {
                 from {

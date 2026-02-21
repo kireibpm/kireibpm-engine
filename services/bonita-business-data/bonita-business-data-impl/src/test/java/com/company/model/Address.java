@@ -21,7 +21,7 @@ import javax.persistence.Id;
 import javax.persistence.Version;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.bonitasoft.engine.bdm.Entity;
+import org.kireibpm.engine.bdm.Entity;
 
 public class Address implements Entity {
 

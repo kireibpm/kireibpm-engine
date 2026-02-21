@@ -15,6 +15,6 @@
         <appender-ref ref="STDOUT" />
     </root>
     <!--   Show events of synchro repository -->
-    <!--   <logger name="org.bonitasoft.engine.test.synchro.SynchroRepository" level="DEBUG" /> -->
+    <!--   <logger name="org.kireibpm.engine.test.synchro.SynchroRepository" level="DEBUG" /> -->
 
 </configuration>

@@ -32,7 +32,7 @@
         <property name="password" value="${db.password}" />
     </bean>
 
-    <bean id="jpa-test-configuration" class="org.bonitasoft.engine.business.data.JpaTestConfiguration">
+    <bean id="jpa-test-configuration" class="org.kireibpm.engine.business.data.JpaTestConfiguration">
         <constructor-arg name="jpaConfiguration">
             <util:map id="jpa-configuration">
                 <entry key="hibernate.dialect" value="${db.hibernate.dialect}" />

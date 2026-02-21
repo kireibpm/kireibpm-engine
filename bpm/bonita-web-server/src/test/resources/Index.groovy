@@ -1,15 +1,15 @@
-package org.bonitasoft.test.page
+package org.kireibpm.test.page
 
 import javax.servlet.http.HttpServletRequest
 import javax.servlet.http.HttpServletResponse
 import javax.servlet.http.HttpSession
 
-import org.bonitasoft.engine.api.IdentityAPI
-import org.bonitasoft.engine.api.TenantAPIAccessor
-import org.bonitasoft.engine.identity.User
-import org.bonitasoft.web.extension.page.PageContext
-import org.bonitasoft.web.extension.page.PageController
-import org.bonitasoft.web.extension.page.PageResourceProvider
+import org.kireibpm.engine.api.IdentityAPI
+import org.kireibpm.engine.api.TenantAPIAccessor
+import org.kireibpm.engine.identity.User
+import org.kireibpm.web.extension.page.PageContext
+import org.kireibpm.web.extension.page.PageController
+import org.kireibpm.web.extension.page.PageResourceProvider
 
 class Index implements PageController {
 

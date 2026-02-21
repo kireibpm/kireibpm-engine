@@ -22,15 +22,15 @@
     -->
 
 
-    <!-- custom authorization rule mapping must implement org.bonitasoft.engine.core.form.AuthorizationRuleMapping -->
+    <!-- custom authorization rule mapping must implement org.kireibpm.engine.core.form.AuthorizationRuleMapping -->
     <!--
     <bean id="customAuthorizationRuleMapping"
-          class="org.bonitasoft.engine.core.form.impl.custom.CustomAuthorizationRuleMappingImpl"/>
+          class="org.kireibpm.engine.core.form.impl.custom.CustomAuthorizationRuleMappingImpl"/>
     -->
 
-    <!-- custom authorization rules must implements org.bonitasoft.engine.page.AuthorizationRule -->
+    <!-- custom authorization rules must implements org.kireibpm.engine.page.AuthorizationRule -->
     <!--
-    <bean id="customIsProcessInitiatorRule" class="org.bonitasoft.engine.core.form.impl.custom.CustomIsProcessInitiatorRule">
+    <bean id="customIsProcessInitiatorRule" class="org.kireibpm.engine.core.form.impl.custom.CustomIsProcessInitiatorRule">
         <constructor-arg name="processInstanceService" ref="processInstanceService"/>
         <constructor-arg name="sessionService" ref="sessionService"/>
     </bean>
@@ -40,9 +40,9 @@
     <!-- Authorization rule that also grants access to case overview page for a manager of a user involved in the case -->
     <!--
     <bean id="managerInvolvedAuthorizationRuleMappingImpl"
-          class="org.bonitasoft.engine.core.form.impl.ManagerInvolvedAuthorizationRuleMappingImpl"/>
+          class="org.kireibpm.engine.core.form.impl.ManagerInvolvedAuthorizationRuleMappingImpl"/>
 
-    <bean id="isManagerOfUserInvolvedInProcessInstanceRule" class="org.bonitasoft.engine.page.IsManagerOfUserInvolvedInProcessInstanceRule">
+    <bean id="isManagerOfUserInvolvedInProcessInstanceRule" class="org.kireibpm.engine.page.IsManagerOfUserInvolvedInProcessInstanceRule">
         <constructor-arg name="sessionService" ref="sessionService"/>
         <constructor-arg name="processInvolvementDelegate" ref="processInvolvementDelegate"/>
     </bean>
@@ -51,7 +51,7 @@
 
     <!-- Schema Manager that avoids to update the database schema when updating BDM -->
     <!--
-    <bean id="schemaManager" class="org.bonitasoft.engine.business.data.impl.SchemaManagerReadOnly">
+    <bean id="schemaManager" class="org.kireibpm.engine.business.data.impl.SchemaManagerReadOnly">
     </bean>
         -->
 </beans>

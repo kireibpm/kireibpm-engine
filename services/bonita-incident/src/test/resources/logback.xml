@@ -8,7 +8,7 @@
     </appender>
 
     <logger name="org.bonitasoft" level="INFO" />
-    <logger name="org.bonitasoft.platform" level="DEBUG" />
+    <logger name="org.kireibpm.platform" level="DEBUG" />
 
     <!--TRACE level displays all relevant jdbc transaction information-->
     <!--<logger name="org.springframework" level="TRACE" />-->
