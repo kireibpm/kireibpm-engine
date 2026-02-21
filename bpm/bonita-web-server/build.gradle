@@ -1,4 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
 import org.apache.tools.ant.filters.ReplaceTokens
 
 group = 'org.bonitasoft.console'
@@ -112,7 +111,7 @@ publishing {
             pom { pom ->
                 name = 'Bonita Web Server'
                 description = 'Web API implementation module'
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }
