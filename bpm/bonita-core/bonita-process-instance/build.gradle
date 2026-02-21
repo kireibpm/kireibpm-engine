@@ -21,7 +21,7 @@ dependencies {
     api project(':services:bonita-expression')
     api project(':services:bonita-cache')
     api project(':bpm:bonita-core:bonita-contract-data')
-    api 'org.bonitasoft.engine:bonita-connector-model'
+    api 'org.kireibpm.engine:bonita-connector-model'
 
     testImplementation "junit:junit:${Deps.junit4Version}"
     testImplementation "org.assertj:assertj-core:${Deps.assertjVersion}"

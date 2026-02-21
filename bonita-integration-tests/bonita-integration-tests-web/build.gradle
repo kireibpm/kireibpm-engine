@@ -23,5 +23,5 @@ java {
     withSourcesJar()
 }
 
-group = 'org.bonitasoft.console'
+group = 'org.kireibpm.console'
 description = 'Bonita Integration Tests Web'

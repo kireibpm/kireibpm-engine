@@ -5,4 +5,4 @@ dependencies {
     api "org.apache.commons:commons-exec:${Deps.commonsExecVersion}"
 }
 
-group = 'org.bonitasoft.platform'
+group = 'org.kireibpm.platform'

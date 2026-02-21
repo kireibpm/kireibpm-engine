@@ -40,7 +40,7 @@ test.doFirst {
         rename 'bonita-client-invalid.properties', 'bonita-client-community.properties'
     }
 }
-group = 'org.bonitasoft.engine.test'
+group = 'org.kireibpm.engine.test'
 publishing {
     publications {
         mavenJava(MavenPublication) { from project.components.java }

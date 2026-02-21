@@ -1,6 +1,6 @@
 import org.apache.tools.ant.filters.ReplaceTokens
 
-group = 'org.bonitasoft.console'
+group = 'org.kireibpm.console'
 description = 'Bonita Web Server'
 
 repositories {

@@ -22,7 +22,7 @@ dependencies {
     testImplementation project(':services:bonita-business-data:bonita-business-data-api')
 }
 
-group = 'org.bonitasoft.engine.data'
+group = 'org.kireibpm.engine.data'
 
 
 sourceSets {

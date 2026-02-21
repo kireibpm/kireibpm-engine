@@ -24,7 +24,7 @@ tasks.register("testsJar", Jar) {
     from(sourceSets.test.output)
 }
 
-group = 'org.bonitasoft.engine.test'
+group = 'org.kireibpm.engine.test'
 
 publishing {
     publications {

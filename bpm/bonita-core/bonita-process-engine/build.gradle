@@ -6,7 +6,7 @@ dependencies {
     api platform(libs.bonitaArtifactsModelBom)
 
     api libs.semver4j
-    api "org.bonitasoft.engine:bonita-organization-model"
+    api "org.kireibpm.engine:bonita-organization-model"
     api project(':bpm:bonita-core:bonita-home-server')
     api project(':bpm:bonita-core:bonita-actor-mapping')
     api project(':bpm:bonita-core:bonita-category')

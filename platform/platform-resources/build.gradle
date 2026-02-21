@@ -4,7 +4,7 @@ import org.apache.tools.ant.filters.ReplaceTokens
 
 plugins { id 'distribution' }
 
-group = 'org.bonitasoft.platform'
+group = 'org.kireibpm.platform'
 description = ''
 
 dependencies {

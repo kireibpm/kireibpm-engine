@@ -15,7 +15,7 @@ dependencies {
     compileOnly libs.lombok
 }
 
-group = 'org.bonitasoft.engine.platform'
+group = 'org.kireibpm.engine.platform'
 def generatePlatformProperties = task("generatePlatformProperties") {
     doFirst{
         project.file("build/generated/main/resources/org/bonitasoft/engine/platform/model/impl").mkdirs()

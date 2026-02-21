@@ -19,7 +19,7 @@ dependencies {
     testAnnotationProcessor libs.lombok
 }
 
-group = 'org.bonitasoft.engine.data'
+group = 'org.kireibpm.engine.data'
 
 tasks.register("sourcesJar", Jar) {
     from sourceSets.main.allJava

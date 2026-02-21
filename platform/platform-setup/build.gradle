@@ -53,7 +53,7 @@ dependencies {
     inDistrib project(path: ':platform:platform-resources', configuration: 'distributionZip')
 }
 
-group = 'org.bonitasoft.platform'
+group = 'org.kireibpm.platform'
 
 publishing {
     publications {

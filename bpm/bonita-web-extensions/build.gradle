@@ -8,7 +8,7 @@ dependencies {
     testImplementation "org.assertj:assertj-core:${Deps.assertjVersion}"
 }
 
-group = 'org.bonitasoft.web'
+group = 'org.kireibpm.web'
 
 java {
     withSourcesJar()

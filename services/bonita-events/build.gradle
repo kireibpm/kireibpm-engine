@@ -12,7 +12,7 @@ tasks.register("testsJar", Jar) {
     from(sourceSets.test.output)
 }
 
-group = 'org.bonitasoft.engine.events'
+group = 'org.kireibpm.engine.events'
 description = 'Bonita Event'
 publishing {
     publications {
