@@ -667,63 +667,63 @@
         <property name="resources">
             <set>
                 <!-- actor -->
-                <value>org/bonitasoft/engine/actor/mapping/model/impl/hibernate/actor.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/actor/mapping/model/impl/hibernate/actor.queries.hbm.xml</value>
                 <!-- bar/tenant resources -->
-                <value>org/bonitasoft/engine/resources/hibernate/resources.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/resources/hibernate/resources.queries.hbm.xml</value>
                 <!-- uploads -->
-                <value>org/bonitasoft/engine/temporary/content/hibernate/temporary.content.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/temporary/content/hibernate/temporary.content.queries.hbm.xml</value>
                 <!-- supervisor -->
-                <value>org/bonitasoft/engine/supervisor/mapping/model/impl/hibernate/supervisor.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/supervisor/mapping/model/impl/hibernate/supervisor.queries.hbm.xml</value>
                 <!-- scheduler -->
-                <value>org/bonitasoft/engine/scheduler/impl/hibernate/schedulerimpl.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/scheduler/impl/hibernate/schedulerimpl.queries.hbm.xml</value>
                 <!-- profile -->
-                <value>org/bonitasoft/engine/profile/model/impl/hibernate/profile.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/profile/model/impl/hibernate/profile.queries.hbm.xml</value>
                 <!-- process instance -->
-                <value>org/bonitasoft/engine/core/process/instance/model/impl/hibernate/process.instance.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/process/instance/model/impl/hibernate/process.instance.queries.hbm.xml</value>
                 <!-- archived process instance -->
-                <value>org/bonitasoft/engine/core/process/instance/model/impl/hibernate/archived.process.instance.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/process/instance/model/impl/hibernate/archived.process.instance.queries.hbm.xml</value>
                 <!-- process definition -->
-                <value>org/bonitasoft/engine/core/process/definition/model/impl/hibernate/process.definition.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/process/definition/model/impl/hibernate/process.definition.queries.hbm.xml</value>
                 <!-- comment -->
-                <value>org/bonitasoft/engine/core/process/comment/model/impl/hibernate/comment.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/process/comment/model/impl/hibernate/comment.queries.hbm.xml</value>
                 <!-- archived comment -->
-                <value>org/bonitasoft/engine/core/process/comment/model/impl/hibernate/archive.comment.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/process/comment/model/impl/hibernate/archive.comment.queries.hbm.xml</value>
                 <!-- platform -->
-                <value>org/bonitasoft/engine/platform/model/impl/hibernate/platform.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/platform/model/impl/hibernate/platform.queries.hbm.xml</value>
                 <!-- platform command -->
-                <value>org/bonitasoft/engine/platform/command/model/impl/hibernate/platformCommand.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/platform/command/model/impl/hibernate/platformCommand.queries.hbm.xml</value>
                 <!-- page -->
-                <value>org/bonitasoft/engine/page/impl/hibernate/page.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/page/impl/hibernate/page.queries.hbm.xml</value>
                 <!-- queriable log -->
-                <value>org/bonitasoft/engine/queriablelogger/model/impl/hibernate/queriablelogger.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/queriablelogger/model/impl/hibernate/queriablelogger.queries.hbm.xml</value>
                 <!-- identity -->
-                <value>org/bonitasoft/engine/identity/model/impl/hibernate/identity.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/identity/model/impl/hibernate/identity.queries.hbm.xml</value>
                 <!-- external identity -->
-                <value>org/bonitasoft/engine/external/identity/mapping/model/impl/hibernate/external.identity.mapping.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/external/identity/mapping/model/impl/hibernate/external.identity.mapping.queries.hbm.xml</value>
                 <!-- document -->
-                <value>org/bonitasoft/engine/core/document/model/impl/hibernate/document.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/document/model/impl/hibernate/document.queries.hbm.xml</value>
                 <!-- archived document -->
-                <value>org/bonitasoft/engine/core/document/model/impl/hibernate/archive.document.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/document/model/impl/hibernate/archive.document.queries.hbm.xml</value>
                 <!-- platform dependency -->
-                <value>org/bonitasoft/engine/dependency/model/impl/hibernate/platform-dependency.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/dependency/model/impl/hibernate/platform-dependency.queries.hbm.xml</value>
                 <!-- dependency -->
-                <value>org/bonitasoft/engine/dependency/model/impl/hibernate/dependency.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/dependency/model/impl/hibernate/dependency.queries.hbm.xml</value>
                 <!-- data instance -->
-                <value>org/bonitasoft/engine/data/instance/model/impl/hibernate/data.instance.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/data/instance/model/impl/hibernate/data.instance.queries.hbm.xml</value>
                 <!-- archived data instance -->
-                <value>org/bonitasoft/engine/data/instance/model/impl/hibernate/archived.data.instance.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/data/instance/model/impl/hibernate/archived.data.instance.queries.hbm.xml</value>
                 <!-- command -->
-                <value>org/bonitasoft/engine/command/model/impl/hibernate/command.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/command/model/impl/hibernate/command.queries.hbm.xml</value>
                 <!-- category -->
-                <value>org/bonitasoft/engine/core/category/model/impl/hibernate/category.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/category/model/impl/hibernate/category.queries.hbm.xml</value>
                 <!-- application -->
-                <value>org/bonitasoft/engine/business/application/impl/hibernate/application.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/business/application/impl/hibernate/application.queries.hbm.xml</value>
                 <!-- form mapping -->
-                <value>org/bonitasoft/engine/core/form/impl/form-mapping.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/form/impl/form-mapping.queries.hbm.xml</value>
                 <!-- contract -->
-                <value>org/bonitasoft/engine/core/contract/data/model/impl/hibernate/contract.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/core/contract/data/model/impl/hibernate/contract.queries.hbm.xml</value>
                 <!-- parameters -->
-                <value>org/bonitasoft/engine/parameter/parameter.queries.hbm.xml</value>
+                <value>org/kireibpm/engine/parameter/parameter.queries.hbm.xml</value>
             </set>
         </property>
         <property name="classAliasMappings">
