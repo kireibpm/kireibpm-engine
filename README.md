@@ -1,8 +1,8 @@
-# Bonita Engine
+# KireiBPM Engine
 
-[![Build](https://github.com/bonitasoft/bonita-engine/actions/workflows/build.yml/badge.svg)](https://github.com/bonitasoft/bonita-engine/actions/workflows/build.yml)
+[![Build](https://github.com/kireibpm/kireibpm-engine/actions/workflows/build.yml/badge.svg)](https://github.com/kireibpm/kireibpm-engine/actions/workflows/build.yml)
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.bonitasoft.engine/bonita-server/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.bonitasoft.engine/bonita-server)
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.kireibpm.engine/bonita-server/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.kireibpm.engine/bonita-server)
 
 Deploy, execute, manage applications made with Bonita Studio.
 
@@ -84,19 +84,19 @@ The project is composed of several modules. Unit tests are contained in the modu
 * `bonita-engine-standalone` : Run the engine in standalone programmatically, see [documentation][standalone]
 * `bonita-test-api` : Junit Rule to include the engine in your tests
 * `bpm` : Services related to bpm process execution
-* `buildSrc` : Internal Gradle plugins used to build Bonita Engine
+* `buildSrc` : Internal Gradle plugins used to build the engine
 * `platform` : Services that handle the platform creation/configuration
 * `services` : Generic services used by the engine
 
 ## How to contribute
-In order to contribute to the project, read the [guide][guide].
-To report an issue use the official [bugtracker][bugtracker].
+In order to contribute to the project, read [CONTRIBUTING.md][guide].
+To report an issue, use [GitHub Issues][bugtracker].
 
 
 
 
-[downloads]: https://www.bonitasoft.com/downloads
-[standalone]: https://documentation.bonitasoft.com/bonita/latest/runtime/embed-engine
-[guide]: https://github.com/bonitasoft/bonita-developer-resources/blob/master/CONTRIBUTING.MD
+[downloads]: https://kireibpm.org/
+[standalone]: https://kireibpm.org/
+[guide]: ./CONTRIBUTING.md
 [wrapper]: https://docs.gradle.org/current/userguide/gradle_wrapper.html
-[bugtracker]: https://bonita.atlassian.net/projects/BBPMC/issues
+[bugtracker]: https://github.com/kireibpm/kireibpm-engine/issues
