@@ -24,6 +24,9 @@ buildNumber.properties
 *.iws
 .shelf
 
+### VS Code
+.vscode/
+
 ### Eclipse
 .project
 .settings
