@@ -63,8 +63,8 @@ publishing {
             artifact project.javadocJar
             artifact project.testsJar
             pom { pom ->
-                name = "Bonita Common"
-                description = "Bonita Common is the useful layer common to bonita-client and bonita-server"
+                name = "KireiBPM Common"
+                description = "KireiBPM Common is the useful layer common to bonita-client and bonita-server"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

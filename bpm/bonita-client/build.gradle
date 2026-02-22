@@ -43,8 +43,8 @@ publishing {
             artifact project.javadocJar
             artifact project.testsJar
             pom { pom ->
-                name = "Bonita Client"
-                description = "Bonita Client is the Jar used to interact with a running Bonita Engine"
+                name = "KireiBPM Client"
+                description = "KireiBPM Client is the Jar used to interact with a running KireiBPM Engine"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

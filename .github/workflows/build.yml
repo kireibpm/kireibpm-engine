@@ -1,4 +1,4 @@
-name: Build Bonita Community
+name: Build KireiBPM Community
 on:
   push:
     branches:
@@ -7,7 +7,7 @@ on:
     types: [opened, synchronize, reopened]
 jobs:
   build:
-    name: Build Bonita Community
+    name: Build KireiBPM Community
     runs-on: ubuntu-latest
     steps:
 

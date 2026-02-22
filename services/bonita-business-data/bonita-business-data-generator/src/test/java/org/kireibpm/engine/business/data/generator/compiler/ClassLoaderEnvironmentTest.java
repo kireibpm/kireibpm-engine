@@ -43,8 +43,8 @@ public class ClassLoaderEnvironmentTest {
     @Test
     public void should_toPointedNotation_return_the_packageName() {
         String packageName = classLoaderEnvironment.toPointedNotation(
-                new char[][] { { 'o', 'r', 'g' }, { 'b', 'o', 'n', 'i', 't', 'a', 's', 'o', 'f', 't' } });
-        assertThat(packageName).isEqualTo("org.bonitasoft");
+                new char[][] { { 'o', 'r', 'g' }, { 'k', 'i', 'r', 'e', 'i', 'b', 'p', 'm' } });
+        assertThat(packageName).isEqualTo("org.kireibpm");
     }
 
     @Test

@@ -41,8 +41,8 @@ publishing {
             artifact project.sourcesJar
             artifact project.javadocJar
             pom { pom ->
-                name = "bonita-engine-spring-boot-starter"
-                description = "bonita-engine-spring-boot-starter"
+                name = "KireiBPM Engine Spring Boot Starter"
+                description = "Spring Boot starter for KireiBPM Engine"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

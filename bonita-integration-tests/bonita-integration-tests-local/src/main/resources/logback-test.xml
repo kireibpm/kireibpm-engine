@@ -7,7 +7,7 @@
         </encoder>
     </appender>
 
-    <logger name="org.bonitasoft" level="INFO" />
+    <logger name="org.kireibpm" level="INFO" />
     <logger name="org.kireibpm.engine.api.impl.application.installer" level="INFO" />
     <logger name="org.kireibpm.engine.api.impl.application.installer.detector.ArtifactTypeDetector" level="DEBUG" />
 

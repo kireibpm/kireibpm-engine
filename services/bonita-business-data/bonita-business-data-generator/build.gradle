@@ -49,8 +49,8 @@ publishing {
             artifact project.sourcesJar
             artifact project.javadocJar
             pom { pom ->
-                name = "Bonita Business Data Generator"
-                description = "Bonita Business Data Generator is the library used to generate and compile a Business Data Model"
+                name = "KireiBPM Business Data Generator"
+                description = "KireiBPM Business Data Generator is the library used to generate and compile a Business Data Model"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

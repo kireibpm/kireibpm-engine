@@ -7,7 +7,7 @@
         </encoder>
     </appender>
 
-    <logger name="org.bonitasoft" level="INFO" />
+    <logger name="org.kireibpm" level="INFO" />
 
     <root level="WARN">
         <appender-ref ref="STDOUT" />

@@ -7,7 +7,7 @@
         </encoder>
     </appender>
 
-    <logger name="org.bonitasoft" level="INFO" />
+    <logger name="org.kireibpm" level="INFO" />
     <logger name="com.arjuna" level="INFO" />
     <logger name="org.hibernate.orm.cache" level="WARN" />
     <logger name="org.hibernate.SQL_SLOW" level="INFO" />

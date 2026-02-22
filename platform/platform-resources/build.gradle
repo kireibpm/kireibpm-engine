@@ -62,8 +62,8 @@ publishing {
             artifact distZip
             artifact project.sourcesJar
             pom { pom ->
-                name = "Bonita Platform Resources"
-                description = "Bonita Platform Resources serves to setup Bonita platform"
+                name = "KireiBPM Platform Resources"
+                description = "KireiBPM Platform Resources serves to setup KireiBPM platform"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

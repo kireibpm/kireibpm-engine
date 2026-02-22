@@ -38,8 +38,8 @@ publishing {
             artifact project.sourcesJar
             artifact project.javadocJar
             pom { pom ->
-                name = "Bonita Business Data Client Resources"
-                description = "Bonita Business Data Client Resources is a library used in BDM client DAO implementation"
+                name = "KireiBPM Business Data Client Resources"
+                description = "KireiBPM Business Data Client Resources is a library used in BDM client DAO implementation"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

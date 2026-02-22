@@ -127,8 +127,8 @@ publishing {
         maven(MavenPublication) {
             artifactId = 'bonita-engine'
             pom { pom ->
-                name = "Bonita Engine"
-                description = "Bonita Engine is a workflow engine which can be embedded inside your own applications"
+                name = "KireiBPM Engine"
+                description = "KireiBPM Engine is a workflow engine which can be embedded inside your own applications"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

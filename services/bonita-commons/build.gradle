@@ -52,8 +52,8 @@ publishing {
             artifact project.sourcesJar
             artifact project.javadocJar
             pom { pom ->
-                name = "Bonita Business Data Generator"
-                description = 'Bonita Engine Util Classes'
+                name = "KireiBPM Engine Commons"
+                description = 'KireiBPM Engine util classes'
                 PomUtils.pomCommunityPublication(pom)
             }
         }

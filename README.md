@@ -4,12 +4,12 @@
 
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.kireibpm.engine/bonita-server/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.kireibpm.engine/bonita-server)
 
-Deploy, execute, manage applications made with Bonita Studio.
+Deploy, execute, manage applications made with KireiBPM Studio.
 
 
 ## Using the Engine
 
-The engine is included as part of either [Bonita Studio][downloads] or [Bonita Runtime][downloads], and executes the BPMN process logic.
+The engine is included as part of either [KireiBPM Studio][downloads] or [KireiBPM Runtime][downloads], and executes the BPMN process logic.
 The engine can however be included as a standalone dependency in a custom Application, as explained [here][standalone]
 
 ## Running the Project
@@ -27,11 +27,11 @@ Just run the following Gradle command:
 ./gradlew build
 ```
 
-To be able to successfully build other Bonita components that use the Engine, run:
+To be able to successfully build other KireiBPM components that use the Engine, run:
 ```
  ./gradlew publishToMavenLocal
 ```
-Among other things, it also generates the javadoc used by Bonita Studio.
+Among other things, it also generates the javadoc used by KireiBPM Studio.
 
 The command above runs all unit tests. To skip them, add the `-x test`
 option.

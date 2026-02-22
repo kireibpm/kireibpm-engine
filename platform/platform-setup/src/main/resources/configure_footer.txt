@@ -1,4 +1,4 @@
-Remember that this command only works on a Tomcat bundle provided by Bonitasoft.
+Remember that this command only works on a Tomcat bundle provided by KireiBPM.
 During the `configure` script execution, the setup tool verifies that the parent folder is a Tomcat bundle.
 If it is so, it:
    - sets db vendor + bdm db vendor in file server/bin/setenv (.sh|.bat)

@@ -7,7 +7,7 @@
         </encoder>
     </appender>
 
-    <logger name="org.bonitasoft" level="INFO" />
+    <logger name="org.kireibpm" level="INFO" />
     <!-- To remove hibernate annoying warnings: -->
     <logger name="org.hibernate" level="ERROR" />
 

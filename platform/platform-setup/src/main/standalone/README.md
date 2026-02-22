@@ -1,14 +1,14 @@
-Bonita Platform Setup tool
+KireiBPM Platform Setup tool
 ===
 
 What it does?
 ---
-**Bonita Platform Setup tool** sets up Bonita Platform before a Bonita runtime can be run:
+**KireiBPM Platform Setup tool** sets up KireiBPM Platform before a KireiBPM runtime can be run:
 
 * it creates the structure of the database (tables, primary / foreign keys, indices, ...)
 * it inserts the default minimum data 
-* it inserts the Bonita Engine + Bonita Portal minimum configuration in database
-* it also allows to automatically configure a Bonita Tomcat bundle to run on the right database
+* it inserts the KireiBPM Engine + KireiBPM Portal minimum configuration in database
+* it also allows to automatically configure a KireiBPM Tomcat bundle to run on the right database
 
 Requirements
 ---
@@ -25,4 +25,4 @@ To run the tool:
 More details
 ---
 See [the dedicated page](https://documentation.bonitasoft.com/bonita/latest/BonitaBPM_platform_setup) for more info
-about the Bonita Platform Setup tool.
+about the KireiBPM Platform Setup tool.

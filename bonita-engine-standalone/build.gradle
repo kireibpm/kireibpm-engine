@@ -47,8 +47,8 @@ publishing {
             artifact project.sourcesJar
             artifact project.javadocJar
             pom { pom ->
-                name = "Bonita Engine Standalone"
-                description = "Bonita Engine Standalone is the library to easily embed Bonita Engine is your applications"
+                name = "KireiBPM Engine Standalone"
+                description = "KireiBPM Engine Standalone is the library to easily embed KireiBPM Engine in your applications"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

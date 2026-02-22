@@ -61,8 +61,8 @@ publishing {
             from project.components.java
             artifact distZip
             pom { pom ->
-                name = "Bonita Platform Setup"
-                description = "Bonita Platform Setup is the standalone tool to setup a new Bonita platform"
+                name = "KireiBPM Platform Setup"
+                description = "KireiBPM Platform Setup is the standalone tool to setup a new KireiBPM platform"
                 PomUtils.pomCommunityPublication(pom)
             }
         }

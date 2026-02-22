@@ -71,7 +71,7 @@ public class CodeGeneratorTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void shouldAddClass_ThrowAnIllegalArgumentExcpetionForInvalidName() throws Exception {
-        codeGenerator.addClass("org.bonitasoft*.Entity");
+        codeGenerator.addClass("org.kireibpm*.Entity");
     }
 
     @Test(expected = IllegalArgumentException.class)

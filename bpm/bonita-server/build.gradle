@@ -84,8 +84,8 @@ afterEvaluate {
         publications {
             shadow(MavenPublication) { publication ->
                 publication.getPom().with {
-                    name = "Bonita Server"
-                    description = "Bonita Server is the Server-side BPM Execution Engine"
+                    name = "KireiBPM Server"
+                    description = "KireiBPM Server is the server-side BPM execution engine"
                 }
             }
         }

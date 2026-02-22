@@ -65,7 +65,7 @@ public class StackTraceTransformerTest {
     private void noDuplicate(final Throwable throwable) throws Exception {
         HashSet<StackTraceElement> hashSet = new HashSet<StackTraceElement>();
         for (StackTraceElement stackTraceElement : throwable.getStackTrace()) {
-            if (!hashSet.add(stackTraceElement) && stackTraceElement.toString().contains("org.bonitasoft")) {
+            if (!hashSet.add(stackTraceElement) && stackTraceElement.toString().contains("org.kireibpm")) {
                 Logger.getLogger(this.getClass().getName()).log(Level.SEVERE,
                         "the stacktrace contains 2 times " + stackTraceElement, throwable);
                 throw new Exception("the stacktrace contains 2 times " + stackTraceElement, throwable);
