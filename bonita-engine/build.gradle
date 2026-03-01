@@ -75,15 +75,10 @@ dependencyManagement {
         dependency "org.kireibpm.engine:bonita-server:${project.version}"
         dependency "org.kireibpm.engine:bonita-client:${project.version}"
         dependency "org.kireibpm.engine:bonita-test-api:${project.version}"
-        dependency "com.bonitasoft.engine:bonita-common-sp:${project.version}"
-        dependency "com.bonitasoft.engine:bonita-server-sp:${project.version}"
-        dependency "com.bonitasoft.engine:bonita-client-sp:${project.version}"
 
         // Web extensions dependencies:
         dependency "org.kireibpm.console:bonita-web-server:${project.version}"
-        dependency "org.kireibpm.console:bonita-web-server-sp:${project.version}"
         dependency "org.kireibpm.web:bonita-web-extensions:${project.version}"
-        dependency "com.bonitasoft.web:bonita-web-extensions-sp:${project.version}"
 
         // Web layer specific dependencies:
         dependency "org.apache.xbean:xbean-classloader:${Deps.xbeanClassloaderVersion}"
