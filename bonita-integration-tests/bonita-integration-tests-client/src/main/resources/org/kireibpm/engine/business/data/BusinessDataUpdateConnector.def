@@ -5,7 +5,7 @@
 	<categories>
 		<category>
 			<name>other</name>
-			<icon>org/bonitasoft/engine/bdr/BusinessDataUpdateConnector.png</icon>
+			   <icon>org/kireibpm/engine/bdr/BusinessDataUpdateConnector.png</icon>
 		</category>
 	</categories>
 	<inputs>

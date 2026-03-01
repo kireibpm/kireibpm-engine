@@ -1154,7 +1154,7 @@ public class MultiInstanceIT extends TestWithUser {
     private List<BarResource> generateFilterImplementations(final String filterName) throws IOException {
         final List<BarResource> resources = new ArrayList<>(1);
         final InputStream inputStream = TestConnector.class.getClassLoader()
-                .getResourceAsStream("org/bonitasoft/engine/filter/user/" + filterName + ".impl");
+                .getResourceAsStream("org/kireibpm/engine/filter/user/" + filterName + ".impl");
         final byte[] data = IOUtil.getAllContentFrom(inputStream);
         inputStream.close();
         resources.add(new BarResource(filterName + ".impl", data));

@@ -1,9 +1,9 @@
 <connectorImplementation>
 	
-	<definitionId>org.bonitasoft.engine.connectors.TestConnectorWithAPICall</definitionId>
+	<definitionId>org.kireibpm.engine.connectors.TestConnectorWithAPICall</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.engine.connectors.TestConnectorWithAPICall</implementationClassname>
-	<implementationId>org.bonitasoft.engine.connectors.TestConnectorWithAPICall</implementationId>
+	<implementationId>org.kireibpm.engine.connectors.TestConnectorWithAPICall</implementationId>
 	<implementationVersion>1.0</implementationVersion>
 	
 	<jarDependencies>

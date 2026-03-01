@@ -1,11 +1,11 @@
 <connectorDefinition>
 	<version>1.0</version>
-	<connectorId>org.bonitasoft.engine.filter.user.testFilter</connectorId>
+	<connectorId>org.kireibpm.engine.filter.user.testFilter</connectorId>
 	<icon>xxx.png</icon>
 	<categories>
 		<category>
 			<name>other</name>
-			<icon>org/bonitasoft/engine/filter/user/TestFilter.png</icon>
+					<icon>org/kireibpm/engine/filter/user/TestFilter.png</icon>
 		</category>
 	</categories>
 	<inputs>

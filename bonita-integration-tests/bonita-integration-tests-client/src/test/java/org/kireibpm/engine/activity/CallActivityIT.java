@@ -1179,7 +1179,7 @@ public class CallActivityIT extends TestWithTechnicalUser {
             bizArchive.setProcessDefinition(processDefBuilder.done());
             bizArchive.addConnectorImplementation(
                     new BarResource("TestConnectorWithOutput.impl", IOUtils.toByteArray(CommonAPIIT.class
-                            .getResourceAsStream("/org/bonitasoft/engine/connectors/TestConnectorWithOutput.impl"))));
+                            .getResourceAsStream("/org/kireibpm/engine/connectors/TestConnectorWithOutput.impl"))));
             bizArchive.addClasspathResource(
                     new BarResource("TestConnectorWithOutput.jar", IOUtil.generateJar(TestConnectorWithOutput.class)));
             callingProcessDefinition = deployAndEnableProcessWithActor(bizArchive.done(), ACTOR_NAME, cascao);

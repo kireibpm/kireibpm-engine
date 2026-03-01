@@ -1041,7 +1041,7 @@ public class BDRepositoryIT extends CommonAPIIT {
                 .setProcessDefinition(
                         processDefinitionBuilder.done());
         BarResource barResource = getBarResource(
-                "/org/bonitasoft/engine/business/data/BusinessDataUpdateConnector.impl",
+                "/org/kireibpm/engine/business/data/BusinessDataUpdateConnector.impl",
                 "BusinessDataUpdateConnector.impl",
                 BDRepositoryIT.class);
         businessArchiveBuilder.addConnectorImplementation(barResource);

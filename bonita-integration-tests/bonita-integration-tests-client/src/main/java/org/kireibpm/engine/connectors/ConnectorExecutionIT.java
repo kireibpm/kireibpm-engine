@@ -56,7 +56,7 @@ public abstract class ConnectorExecutionIT extends TestWithUser {
 
     private BarResource buildBarResourceForFilterWithAutoAssign() throws IOException {
         final InputStream inputStream = TestConnector.class.getClassLoader().getResourceAsStream(
-                "org/bonitasoft/engine/filter/user/TestFilterWithAutoAssign.impl");
+                "org/kireibpm/engine/filter/user/TestFilterWithAutoAssign.impl");
         final byte[] data = IOUtil.getAllContentFrom(inputStream);
         inputStream.close();
         return new BarResource("TestFilter.impl", data);

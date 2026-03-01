@@ -819,7 +819,7 @@ public class GetProcessDefinitionIT extends TestWithTechnicalUser {
         }
 
         businessArchiveBuilder.addConnectorImplementation(
-                getResource("/org/bonitasoft/engine/connectors/TestConnectorThatThrowException.impl",
+                getResource("/org/kireibpm/engine/connectors/TestConnectorThatThrowException.impl",
                         "TestConnectorThatThrowException.impl"));
         businessArchiveBuilder
                 .addClasspathResource(BuildTestUtil
@@ -837,7 +837,7 @@ public class GetProcessDefinitionIT extends TestWithTechnicalUser {
     private List<BarResource> generateFilterImplementations(final String filterName) throws IOException {
         final List<BarResource> resources = new ArrayList<>(1);
         final InputStream inputStream = TestConnector.class.getClassLoader()
-                .getResourceAsStream("org/bonitasoft/engine/filter/user/" + filterName + ".impl");
+                .getResourceAsStream("org/kireibpm/engine/filter/user/" + filterName + ".impl");
         final byte[] data = IOUtil.getAllContentFrom(inputStream);
         inputStream.close();
         resources.add(new BarResource("TestFilter.impl", data));

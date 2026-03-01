@@ -5,7 +5,7 @@
 	<categories>
 		<category>
 			<name>other</name>
-			<icon>org/bonitasoft/engine/connectors/TestConnector3.png</icon>
+						<icon>org/kireibpm/engine/connectors/TestConnector3.png</icon>
 		</category>
 	</categories>
 	<inputs>

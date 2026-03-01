@@ -7,7 +7,7 @@ This module contains micro benchmark tests that can be written and run to verify
 
 ## Write a test
 
-see example `org.bonitasoft.engine.benchmarks.TransactionSynchronizationBenchmark`
+see example `org.kireibpm.engine.benchmarks.TransactionSynchronizationBenchmark`
 
 ## Run tests
 

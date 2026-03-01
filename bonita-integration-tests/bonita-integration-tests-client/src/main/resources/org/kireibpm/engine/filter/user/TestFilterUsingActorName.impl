@@ -1,8 +1,8 @@
 <connectorImplementation>
-	<definitionId>org.bonitasoft.engine.filter.user.testFilterUsingActorName</definitionId>
+	<definitionId>org.kireibpm.engine.filter.user.testFilterUsingActorName</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.engine.filter.user.TestFilterUsingActorName</implementationClassname>
-	<implementationId>org.bonitasoft.engine.filter.user.testFilterUsingActorName</implementationId>
+	<implementationId>org.kireibpm.engine.filter.user.testFilterUsingActorName</implementationId>
 	<implementationVersion>1.0</implementationVersion>
 	<jarDependencies>
 		<jarDependency>TestFilterUsingActorName.jar</jarDependency>

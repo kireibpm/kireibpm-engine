@@ -603,7 +603,7 @@ public class ConnectorExecutionsLocalIT extends ConnectorExecutionIT {
                         processDefBuilder.done());
         businessArchiveBuilder.addConnectorImplementation(
                 new BarResource("UnknownClassConnector.impl", IOUtils.toByteArray(TestLogBuilder.class
-                        .getResourceAsStream("/org/bonitasoft/engine/connectors/UnknownClassConnector.impl"))));
+                        .getResourceAsStream("/org/kireibpm/engine/connectors/UnknownClassConnector.impl"))));
         final ProcessDefinition processDefinition = deployAndEnableProcessWithActor(businessArchiveBuilder.done(),
                 ACTOR_NAME, user);
 
@@ -636,9 +636,9 @@ public class ConnectorExecutionsLocalIT extends ConnectorExecutionIT {
         designProcessDefinition.addTransition("step1", "step2");
 
         final List<BarResource> resources = new ArrayList<>();
-        addResource(resources, "/org/bonitasoft/engine/connectors/TestConnectorWithCustomType.impl",
+        addResource(resources, "/org/kireibpm/engine/connectors/TestConnectorWithCustomType.impl",
                 "TestConnectorWithCustomType.impl");
-        addResource(resources, "/org/bonitasoft/engine/connectors/connector-with-custom-type.bak",
+        addResource(resources, "/org/kireibpm/engine/connectors/connector-with-custom-type.bak",
                 "connector-with-custom-type.jar");
         final BusinessArchiveBuilder businessArchiveBuilder = new BusinessArchiveBuilder().createNewBusinessArchive();
         businessArchiveBuilder.addConnectorImplementation(resources.get(0));
@@ -677,9 +677,9 @@ public class ConnectorExecutionsLocalIT extends ConnectorExecutionIT {
         designProcessDefinition.addTransition("step1", "step2");
 
         final List<BarResource> resources = new ArrayList<>();
-        addResource(resources, "/org/bonitasoft/engine/connectors/TestConnectorWithCustomType.impl",
+        addResource(resources, "/org/kireibpm/engine/connectors/TestConnectorWithCustomType.impl",
                 "TestConnectorWithCustomType.impl");
-        addResource(resources, "/org/bonitasoft/engine/connectors/connector-with-custom-type.bak",
+        addResource(resources, "/org/kireibpm/engine/connectors/connector-with-custom-type.bak",
                 "connector-with-custom-type.jar");
         final BusinessArchiveBuilder businessArchiveBuilder = new BusinessArchiveBuilder().createNewBusinessArchive();
         businessArchiveBuilder.addConnectorImplementation(resources.get(0));

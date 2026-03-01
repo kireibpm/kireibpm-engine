@@ -251,8 +251,8 @@ public class RemoteConnectorExecutionIT extends ConnectorExecutionIT {
         builder.addTransition(userTaskName, "end");
 
         final List<BarResource> resources = new ArrayList<>();
-        addResource(resources, "/org/bonitasoft/engine/connectors/TestConnectorInJar.impl", "TestConnectorInJar.impl");
-        addResource(resources, "/org/bonitasoft/engine/connectors/connector-in-jar.jar.bak", "connector-in-jar.jar");
+        addResource(resources, "/org/kireibpm/engine/connectors/TestConnectorInJar.impl", "TestConnectorInJar.impl");
+        addResource(resources, "/org/kireibpm/engine/connectors/connector-in-jar.jar.bak", "connector-in-jar.jar");
         final BusinessArchiveBuilder businessArchiveBuilder = new BusinessArchiveBuilder().createNewBusinessArchive();
         businessArchiveBuilder.addConnectorImplementation(resources.get(0));
         businessArchiveBuilder.addClasspathResource(resources.get(1));
@@ -407,8 +407,8 @@ public class RemoteConnectorExecutionIT extends ConnectorExecutionIT {
                 ConnectorEvent.ON_ENTER);
 
         final List<BarResource> resources = new ArrayList<>();
-        addResource(resources, "/org/bonitasoft/engine/connectors/TestConnectorInJar.impl", "TestConnectorInJar.impl");
-        addResource(resources, "/org/bonitasoft/engine/connectors/connector-in-jar.jar.bak", "connector-in-jar.jar");
+        addResource(resources, "/org/kireibpm/engine/connectors/TestConnectorInJar.impl", "TestConnectorInJar.impl");
+        addResource(resources, "/org/kireibpm/engine/connectors/connector-in-jar.jar.bak", "connector-in-jar.jar");
         final BusinessArchiveBuilder businessArchiveBuilder = new BusinessArchiveBuilder().createNewBusinessArchive();
         businessArchiveBuilder.addConnectorImplementation(resources.get(0));
         businessArchiveBuilder.addClasspathResource(resources.get(1));
@@ -1294,9 +1294,9 @@ public class RemoteConnectorExecutionIT extends ConnectorExecutionIT {
         final BusinessArchiveBuilder builder = new BusinessArchiveBuilder().createNewBusinessArchive()
                 .setProcessDefinition(done);
         builder.addConnectorImplementation(
-                getResource("/org/bonitasoft/engine/connectors/TestConnectorInJar.impl", "TestConnectorInJar.impl"));
+                getResource("/org/kireibpm/engine/connectors/TestConnectorInJar.impl", "TestConnectorInJar.impl"));
         builder.addClasspathResource(
-                getResource("/org/bonitasoft/engine/connectors/connector-in-jar.jar.bak", "connector-in-jar.jar"));
+                getResource("/org/kireibpm/engine/connectors/connector-in-jar.jar.bak", "connector-in-jar.jar"));
         builder.addClasspathResource(getResource("/org.kireibpm.dfgdfg.bak", "org.kireibpm.dfgdfg.jar"));
         final BusinessArchive businessArchive = builder.done();
         final ProcessDefinition processDefinition = deployAndEnableProcessWithActor(businessArchive, ACTOR_NAME, user);
