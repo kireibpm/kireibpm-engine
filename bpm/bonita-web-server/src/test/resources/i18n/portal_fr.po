@@ -1,3 +1,3 @@
-# only here to make test org.bonitasoft.console.common.server.page.PageContextHelperTest work
+# only here to make test org.kireibpm.console.common.server.page.PageContextHelperTest work
 msgid "test key"
 msgstr "test value"

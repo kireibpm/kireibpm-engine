@@ -59,11 +59,11 @@ public class ServerBDMCodeGeneratorTest {
     @Test
     public void toDaoImplClassnameShouldAddPointServerToLastPackagePart() {
         final BusinessObject myBo = new BusinessObject();
-        myBo.setQualifiedName("com.bonitasoft.business.domain.Stool");
+        myBo.setQualifiedName("com.kireibpm.business.domain.Stool");
 
         final String daoImplClassname = new ServerBDMCodeGenerator().toDaoImplClassname(myBo);
 
-        assertThat(daoImplClassname).isEqualTo("com.bonitasoft.business.domain.server.StoolDAOImpl");
+        assertThat(daoImplClassname).isEqualTo("com.kireibpm.business.domain.server.StoolDAOImpl");
     }
 
     @Test

@@ -8,8 +8,8 @@
     </appender>
 
     <logger name="org.kireibpm" level="INFO" />
-    <logger name="com.bonitasoft" level="INFO" />
-    <logger name="com.bonitasoft.engine.business.data.impl" level="TRACE" />
+    <logger name="org.kireibpm" level="INFO" />
+    <logger name="org.kireibpm.engine.business.data.impl" level="TRACE" />
 
     <root level="WARN">
         <appender-ref ref="STDOUT" />
