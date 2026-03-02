@@ -77,6 +77,13 @@ database), run the following command:
 ./gradlew test integrationTest
 ```
 
+### Namespace note (`org.kireibpm` vs `com.kireibpm`)
+
+- Java/Groovy packages, module coordinates, and runtime APIs are migrated to `org.kireibpm`.
+- Some test fixtures and BDM-like class-name values intentionally remain under `com.kireibpm`.
+- Reason: these are data values used to validate compatibility rules and reserved-prefix behavior, not real package imports.
+- Do not bulk-replace those fixture values unless the related validator/compatibility contract is changed in the same scope.
+
 ## Project Structure
 The project is composed of several modules. Unit tests are contained in the modules, integration tests are regrouped in bonita-integration-tests.
 

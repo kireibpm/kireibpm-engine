@@ -89,7 +89,7 @@ public class SchedulerQueryTest {
     @Test
     public void should_save_and_get_SJobDescriptor() {
         SJobDescriptor jobDescriptor = jobRepository.add(SJobDescriptor.builder()
-                .jobClassName("com.kireibpm.JobClass")
+                .jobClassName("org.kireibpm.JobClass")
                 .description("a job")
                 .jobName("job name")
                 .build());
@@ -104,7 +104,7 @@ public class SchedulerQueryTest {
         assertThat(jobDescriptorAsMap).containsOnly(
                 entry("TENANTID", 0L), // remove when tenant notion disappears completely
                 entry("ID", jobDescriptor.getId()),
-                entry("JOBCLASSNAME", "com.kireibpm.JobClass"),
+            entry("JOBCLASSNAME", "org.kireibpm.JobClass"),
                 entry("JOBNAME", "job name"),
                 entry("DESCRIPTION", "a job"));
     }
