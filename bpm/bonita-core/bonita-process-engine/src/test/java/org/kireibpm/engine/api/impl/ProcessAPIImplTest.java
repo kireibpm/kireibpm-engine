@@ -786,9 +786,9 @@ public class ProcessAPIImplTest {
 
         final LeftOperand leftOperand = new LeftOperandBuilder().createNewInstance().setName(dataInstanceName)
                 .setType(LeftOperand.TYPE_DATA).done();
-        final String customDataTypeName = "com.bonitasoft.support.Case";
+        final String customDataTypeName = "com.kireibpm.support.Case";
         final Expression expression = new ExpressionBuilder().createGroovyScriptExpression("updateDataCaseTest",
-                "new com.bonitasoft.support.Case(\"title\", \"description\")",
+                "new com.kireibpm.support.Case(\"title\", \"description\")",
                 customDataTypeName);
         final Operation operation = new OperationBuilder().createNewInstance().setOperator("=")
                 .setLeftOperand(leftOperand).setType(OperatorType.ASSIGNMENT)

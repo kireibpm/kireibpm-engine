@@ -1,6 +1,6 @@
 <connectorImplementation>
 
-	<definitionId>org.bonitasoft.connector.APIAccessorConnector</definitionId>
+	<definitionId>org.kireibpm.connector.APIAccessorConnector</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.engine.connectors.APIAccessorConnector</implementationClassname>
 	<implementationId>APIAccessorConnector</implementationId>

@@ -45,8 +45,8 @@ public class BusinessDataBusinessArchiveArtifactManagerTest {
     public void setUp() {
         resolver = new BusinessDataBusinessArchiveArtifactManager(businessDataRepository);
         final Set<String> entityClassNames = new HashSet<>();
-        entityClassNames.add("com.bonitasoft.Employee");
-        entityClassNames.add("com.bonitasoft.LeaveRequest");
+        entityClassNames.add("com.kireibpm.Employee");
+        entityClassNames.add("com.kireibpm.LeaveRequest");
 
         when(businessDataRepository.getEntityClassNames()).thenReturn(entityClassNames);
     }
@@ -80,7 +80,7 @@ public class BusinessDataBusinessArchiveArtifactManagerTest {
     @Test
     public void checkResolution_returns_no_problem_with_a_valid_business_data() {
         final SProcessDefinition processDefinition = buildProcessDefinition(
-                buildBusinessDataDefinition("bizData", "com.bonitasoft.Employee"));
+                buildBusinessDataDefinition("bizData", "com.kireibpm.Employee"));
 
         final List<Problem> problems = resolver.checkResolution(processDefinition);
 
@@ -90,7 +90,7 @@ public class BusinessDataBusinessArchiveArtifactManagerTest {
     @Test
     public void checkResolution_returns_a_problem_with_invalid_business_data() {
         final SProcessDefinition processDefinition = buildProcessDefinition(
-                buildBusinessDataDefinition("bizData1", "com.bonitasoft.Address"),
+                buildBusinessDataDefinition("bizData1", "com.kireibpm.Address"),
                 buildBusinessDataDefinition("bizData2", Long.class.getName()));
 
         final List<Problem> problems = resolver.checkResolution(processDefinition);

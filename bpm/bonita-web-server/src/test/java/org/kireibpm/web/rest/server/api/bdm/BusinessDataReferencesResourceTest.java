@@ -45,7 +45,7 @@ public class BusinessDataReferencesResourceTest extends RestletTest {
 
     private SimpleBusinessDataReference buildSimpleEmployeeReference(final String name, final long businessDataId) {
         return new org.kireibpm.engine.business.data.impl.SimpleBusinessDataReferenceImpl(name,
-                "com.bonitasoft.pojo.Employee", businessDataId);
+                "com.kireibpm.pojo.Employee", businessDataId);
     }
 
     private MultipleBusinessDataReference buildMultipleEmployeeReference(final String name,
@@ -55,7 +55,7 @@ public class BusinessDataReferencesResourceTest extends RestletTest {
             ids.add(businessDataId);
         }
         return new org.kireibpm.engine.business.data.impl.MultipleBusinessDataReferenceImpl(name,
-                "com.bonitasoft.pojo.Employee", ids);
+                "com.kireibpm.pojo.Employee", ids);
     }
 
     @Test

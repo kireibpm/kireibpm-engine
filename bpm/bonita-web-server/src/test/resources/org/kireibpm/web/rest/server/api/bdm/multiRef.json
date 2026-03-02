@@ -1,6 +1,6 @@
 {
   "name": "myEmployee",
-  "type": "com.bonitasoft.pojo.Employee",
+  "type": "com.kireibpm.pojo.Employee",
   "storageIds": [
     487467354,
     48674634
@@ -9,5 +9,5 @@
     "487467354",
     "48674634"
   ],
-  "link": "API/bdm/businessData/com.bonitasoft.pojo.Employee/findByIds?ids=487467354,48674634"
+  "link": "API/bdm/businessData/com.kireibpm.pojo.Employee/findByIds?ids=487467354,48674634"
 }

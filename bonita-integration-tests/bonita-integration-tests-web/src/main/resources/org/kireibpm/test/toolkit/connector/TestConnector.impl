@@ -1,9 +1,9 @@
 <connectorImplementation>
 	
-	<definitionId>org.bonitasoft.test.toolkit.connector.TestConnector</definitionId>
+	<definitionId>org.kireibpm.test.toolkit.connector.TestConnector</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.test.toolkit.connector.TestConnector</implementationClassname>
-	<implementationId>org.bonitasoft.test.toolkit.connector.testConnector</implementationId>
+	<implementationId>org.kireibpm.test.toolkit.connector.testConnector</implementationId>
 	<implementationVersion>1.0</implementationVersion>
 	
 	<jarDependencies>

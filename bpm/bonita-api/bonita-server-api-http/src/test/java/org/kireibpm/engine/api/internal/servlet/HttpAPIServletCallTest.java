@@ -41,7 +41,7 @@ public class HttpAPIServletCallTest {
     public void should_manage_login_request() throws Exception {
         //given:
         MockHttpServletRequest request = MockMvcRequestBuilders
-                .post("http://localhost/serverAPI/com.bonitasoft.engine.api.LoginAPI/login")
+                .post("http://localhost/serverAPI/com.kireibpm.engine.api.LoginAPI/login")
                 .param("options", "<object-stream>" +
                         "  <map/>" +
                         "</object-stream>")
@@ -69,7 +69,7 @@ public class HttpAPIServletCallTest {
         APISessionImpl apiSession = new APISessionImpl(-2241174137745053814L, date("2018-06-07T15:10:09.132Z"),
                 3600000, "install", -1, "default", 1L);
         apiSession.setTechnicalUser(true);
-        when(serverAPI.invokeMethod(new HashMap<>(), "com.bonitasoft.engine.api.LoginAPI", "login",
+        when(serverAPI.invokeMethod(new HashMap<>(), "com.kireibpm.engine.api.LoginAPI", "login",
                 asList(String.class.getName(), String.class.getName()) //
                 , new Object[] { "install", "install" })) //
                         .thenReturn(apiSession);

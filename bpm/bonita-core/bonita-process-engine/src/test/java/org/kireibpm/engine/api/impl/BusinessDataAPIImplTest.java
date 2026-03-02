@@ -79,7 +79,7 @@ public class BusinessDataAPIImplTest {
     @Test
     public void getProcessBusinessDataShouldReturnASimpleBusinessDataReference() throws Exception {
         final String name = "address";
-        final String dataClassName = "com.bonitasoft.Address";
+        final String dataClassName = "com.kireibpm.Address";
         final Long dataId = 6873654654L;
         final SProcessSimpleRefBusinessDataInstance reference = buildSimpleRefBusinessData(name, dataClassName, dataId);
         when(refBusinessDataService.getRefBusinessDataInstance(name, 487654L)).thenReturn(reference);
@@ -95,7 +95,7 @@ public class BusinessDataAPIImplTest {
     @Test
     public void getProcessBusinessDataShouldReturnAMultipleBusinessDataReference() throws Exception {
         final String name = "myEmployees";
-        final String dataClassName = "com.bonitasoft.Employee";
+        final String dataClassName = "com.kireibpm.Employee";
         final List<Long> dataIds = Arrays.asList(8735468463748L, 87634386731L);
         final SProcessMultiRefBusinessDataInstance reference = buildMultiRefBusinessData(name, dataClassName, dataIds);
         when(refBusinessDataService.getRefBusinessDataInstance(name, 487654L)).thenReturn(reference);
@@ -129,7 +129,7 @@ public class BusinessDataAPIImplTest {
     @Test
     public void getProcessBusinessDataReferencesShouldReturnAListOfBusinessDataReferences() throws Exception {
         final String name = "address";
-        final String dataClassName = "com.bonitasoft.Address";
+        final String dataClassName = "com.kireibpm.Address";
         final Long dataId = 6873654654L;
         final List<Long> dataIds = Arrays.asList(8735468463748L, 87634386731L);
         final SProcessSimpleRefBusinessDataInstance sReference1 = buildSimpleRefBusinessData(name, dataClassName,

@@ -1,9 +1,9 @@
 <connectorImplementation>
 
-	<definitionId>org.bonitasoft.connector.BusinessDataUpdateConnector</definitionId>
+	<definitionId>org.kireibpm.connector.BusinessDataUpdateConnector</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.engine.business.data.BusinessDataUpdateConnector</implementationClassname>
-	<implementationId>org.bonitasoft.connector.BusinessDataUpdateConnector</implementationId>
+	<implementationId>org.kireibpm.connector.BusinessDataUpdateConnector</implementationId>
 	<implementationVersion>1.0</implementationVersion>
 
 	<jarDependencies>

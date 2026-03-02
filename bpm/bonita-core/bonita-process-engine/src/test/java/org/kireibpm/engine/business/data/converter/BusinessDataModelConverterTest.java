@@ -32,7 +32,7 @@ public class BusinessDataModelConverterTest {
     public void convertSSimpleBusinessDataReferencetoClientObject() throws Exception {
         final SSimpleRefBusinessDataInstance sReference = new SProcessSimpleRefBusinessDataInstance();
         sReference.setName("employee");
-        sReference.setDataClassName("com.bonitasoft.Employee");
+        sReference.setDataClassName("com.kireibpm.Employee");
         sReference.setId(465L);
         sReference.setDataId(87997L);
 
@@ -41,7 +41,7 @@ public class BusinessDataModelConverterTest {
         assertThat(reference.getStorageId()).isEqualTo(87997L);
         assertThat(reference.getStorageIdAsString()).isEqualTo("87997");
         assertThat(reference.getName()).isEqualTo("employee");
-        assertThat(reference.getType()).isEqualTo("com.bonitasoft.Employee");
+        assertThat(reference.getType()).isEqualTo("com.kireibpm.Employee");
     }
 
     @Test
@@ -67,7 +67,7 @@ public class BusinessDataModelConverterTest {
     public void convertSMultiBusinessDataReferencetoClientObject() throws Exception {
         final SProcessMultiRefBusinessDataInstance sReference = new SProcessMultiRefBusinessDataInstance();
         sReference.setName("employees");
-        sReference.setDataClassName("com.bonitasoft.Employee");
+        sReference.setDataClassName("com.kireibpm.Employee");
         sReference.setId(465L);
         sReference.setDataIds(Arrays.asList(87997L, 654312354L, 4786454L));
 
@@ -76,7 +76,7 @@ public class BusinessDataModelConverterTest {
         assertThat(reference.getStorageIds()).isEqualTo(Arrays.asList(87997L, 654312354L, 4786454L));
         assertThat(reference.getStorageIdsAsString()).isEqualTo(Arrays.asList("87997", "654312354", "4786454"));
         assertThat(reference.getName()).isEqualTo("employees");
-        assertThat(reference.getType()).isEqualTo("com.bonitasoft.Employee");
+        assertThat(reference.getType()).isEqualTo("com.kireibpm.Employee");
     }
 
 }

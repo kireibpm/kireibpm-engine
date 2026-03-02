@@ -128,7 +128,7 @@ public class BusinessDataExpressionExecutorStrategyTest {
         final SExpressionImpl expression = new SExpressionImpl();
         expression.setContent(content);
         expression.setReturnType(
-                "com.bonitasoft.engine.expression.BusinessDataExpressionExecutorStrategyTest.LeaveRequest");
+                "com.kireibpm.engine.expression.BusinessDataExpressionExecutorStrategyTest.LeaveRequest");
         expression.setExpressionType(ExpressionType.TYPE_BUSINESS_DATA.name());
         return expression;
     }

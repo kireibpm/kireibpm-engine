@@ -143,7 +143,7 @@ public class QueryBusinessDataExpressionExecutorStrategyTest {
         dependencies.add(dependencyFirstNameExpression);
         dependencies.add(dependencyLastNameExpression);
         final SExpressionImpl expression = new SExpressionImpl("employees", "getEmployeeByFirstNameAndLastName", "",
-                "com.bonitasoft.Employee", "",
+                "com.kireibpm.Employee", "",
                 dependencies);
         final Map<Integer, Object> resolvedExpressions = new HashMap<Integer, Object>();
         resolvedExpressions.put(dependencyFirstNameExpression.getDiscriminant(), "John");
