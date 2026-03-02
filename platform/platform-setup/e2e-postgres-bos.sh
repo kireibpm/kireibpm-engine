@@ -43,10 +43,10 @@ export ZIP=Bonita-platform-setup-${VERSION}.zip
 
 unzip -o -q -d ${E2E_DIR} build/distributions/${ZIP}
 
-echo "Setting 'org.bonitasoft.platform.setup' log level to DEBUG"
+echo "Setting 'org.kireibpm.platform.setup' log level to DEBUG"
 # Activate in debug development phase:
-#sed -i "s/org.bonitasoft.platform.setup\" level=\"INFO/org.bonitasoft.platform.setup\" level=\"DEBUG/g" ${E2E_DIR}/logback.xml
-#sed -i "s/org.bonitasoft.platform\" level=\"INFO/org.bonitasoft.platform\" level=\"DEBUG/g" ${E2E_DIR}/logback.xml
+#sed -i "s/org.kireibpm.platform.setup\" level=\"INFO/org.kireibpm.platform.setup\" level=\"DEBUG/g" ${E2E_DIR}/logback.xml
+#sed -i "s/org.kireibpm.platform\" level=\"INFO/org.kireibpm.platform\" level=\"DEBUG/g" ${E2E_DIR}/logback.xml
 #sed -i "s/PlatformSetupApplication\" level=\"WARN/PlatformSetupApplication\" level=\"DEBUG/g" ${E2E_DIR}/logback.xml
 
 
