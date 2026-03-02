@@ -1,8 +1,8 @@
 <connectorImplementation>
-	<definitionId>org.bonitasoft.connector.testConnectorWithNotSerializableOutput</definitionId>
+	<definitionId>org.kireibpm.connector.testConnectorWithNotSerializableOutput</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.engine.connectors.TestConnectorWithNotSerializableOutput</implementationClassname>
-	<implementationId>org.bonitasoft.connector.testConnectorWithNotSerializableOutput</implementationId>
+	<implementationId>org.kireibpm.connector.testConnectorWithNotSerializableOutput</implementationId>
 	<implementationVersion>1.0</implementationVersion>
 
 	<jarDependencies>

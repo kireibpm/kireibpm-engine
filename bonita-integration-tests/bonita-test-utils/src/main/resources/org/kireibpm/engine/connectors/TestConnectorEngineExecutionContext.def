@@ -1,6 +1,6 @@
 <connectorDefinition>
 	<version>1.0</version>
-	<connectorId>org.bonitasoft.connector.testConnectorEngineExecutionContext</connectorId>
+	<connectorId>org.kireibpm.connector.testConnectorEngineExecutionContext</connectorId>
 	<icon>xxx.png</icon>
 	<categories>
 		<category>

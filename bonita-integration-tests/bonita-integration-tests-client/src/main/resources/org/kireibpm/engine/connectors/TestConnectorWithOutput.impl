@@ -1,9 +1,9 @@
 <connectorImplementation>
 
-	<definitionId>org.bonitasoft.connector.testConnectorWithOutput</definitionId>
+	<definitionId>org.kireibpm.connector.testConnectorWithOutput</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.engine.connectors.TestConnectorWithOutput</implementationClassname>
-	<implementationId>org.bonitasoft.connector.testConnectorWithOutput</implementationId>
+	<implementationId>org.kireibpm.connector.testConnectorWithOutput</implementationId>
 	<implementationVersion>1.0</implementationVersion>
 
 	<jarDependencies>

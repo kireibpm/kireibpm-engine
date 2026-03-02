@@ -1,9 +1,9 @@
 <connectorImplementation>
 
-	<definitionId>org.bonitasoft.connector.testConnectorEngineExecutionContext</definitionId>
+	<definitionId>org.kireibpm.connector.testConnectorEngineExecutionContext</definitionId>
 	<definitionVersion>1.0</definitionVersion>
 	<implementationClassname>org.kireibpm.engine.connectors.TestConnectorEngineExecutionContext</implementationClassname>
-	<implementationId>org.bonitasoft.connector.testConnectorEngineExecutionContext</implementationId>
+	<implementationId>org.kireibpm.connector.testConnectorEngineExecutionContext</implementationId>
 	<implementationVersion>1.0</implementationVersion>
 
 	<jarDependencies>
