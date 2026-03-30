@@ -1,5 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-
 dependencies {
     api(libs.javaxServletApi)
     api(project(":bpm:bonita-client"))
@@ -22,7 +20,7 @@ publishing {
             pom { pom ->
                 name = 'Bonita Web Extensions'
                 description = 'Provide API to develop custom web extensions like pages and rest apis'
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }

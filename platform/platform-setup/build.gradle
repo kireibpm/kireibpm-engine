@@ -1,6 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-import org.apache.tools.ant.filters.ReplaceTokens
-
 plugins {
     id 'distribution'
     id 'bonita-tests'
@@ -63,7 +60,7 @@ publishing {
             pom { pom ->
                 name = "KireiBPM Platform Setup"
                 description = "KireiBPM Platform Setup is the standalone tool to setup a new KireiBPM platform"
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }
@@ -72,7 +69,7 @@ publishing {
 processResources {
     from('src/main/resources') {
         include '*'
-        filter(ReplaceTokens, tokens: [version: project.version])
+        filter { line -> line.replace('@version@', project.version.toString()) }
     }
 }
 

@@ -1,5 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-
 plugins {
     id 'com.github.johnrengelman.shadow'
     id 'maven-publish'
@@ -51,7 +49,7 @@ publishing {
             pom { pom ->
                 name = "KireiBPM Business Data Generator"
                 description = "KireiBPM Business Data Generator is the library used to generate and compile a Business Data Model"
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }

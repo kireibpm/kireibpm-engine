@@ -1,5 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-
 plugins {
     id "java-library"
 }
@@ -49,7 +47,7 @@ publishing {
             pom { pom ->
                 name = "KireiBPM Engine Standalone"
                 description = "KireiBPM Engine Standalone is the library to easily embed KireiBPM Engine in your applications"
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }

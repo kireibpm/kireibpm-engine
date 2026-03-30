@@ -1,5 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-
 apply plugin: 'java-test-fixtures'
 
 dependencies {
@@ -65,7 +63,7 @@ publishing {
             pom { pom ->
                 name = "KireiBPM Common"
                 description = "KireiBPM Common is the useful layer common to bonita-client and bonita-server"
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }

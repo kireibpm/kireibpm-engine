@@ -1,5 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-
 dependencies {
     api(libs.commonsBeanUtils) {
         exclude(module: 'commons-collections')
@@ -54,7 +52,7 @@ publishing {
             pom { pom ->
                 name = "KireiBPM Engine Commons"
                 description = 'KireiBPM Engine util classes'
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }

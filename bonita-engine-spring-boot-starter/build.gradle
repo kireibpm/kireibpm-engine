@@ -1,5 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-
 plugins {
     id 'java-library'
     id 'bonita-tests'
@@ -43,7 +41,7 @@ publishing {
             pom { pom ->
                 name = "KireiBPM Engine Spring Boot Starter"
                 description = "Spring Boot starter for KireiBPM Engine"
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }

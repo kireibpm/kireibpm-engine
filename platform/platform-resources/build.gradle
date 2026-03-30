@@ -1,7 +1,3 @@
-import org.kireibpm.engine.gradle.PomUtils
-import org.apache.tools.ant.filters.PrefixLines
-import org.apache.tools.ant.filters.ReplaceTokens
-
 plugins { id 'distribution' }
 
 group = 'org.kireibpm.platform'
@@ -27,14 +23,14 @@ processResources {
     inputs.property("version", project.version)
     from('src/main/resources') {
         include 'PLATFORM_ENGINE_VERSION'
-        filter(ReplaceTokens, tokens: [version: project.version])
+        filter { line -> line.replace('@version@', project.version.toString()) }
     }
     from("${projectDir}/../../bpm/bonita-core/bonita-process-engine/src/main/resources/bonita-platform-community.properties") {
-        filter(PrefixLines, prefix: "#")
+        filter { line -> "#${line}" }
         rename 'bonita-platform-community.properties', 'platform_engine/bonita-platform-community-custom.properties'
     }
     from("${projectDir}/../../bpm/bonita-core/bonita-process-engine/src/main/resources/bonita-tenant-community.properties") {
-        filter(PrefixLines, prefix: "#")
+        filter { line -> "#${line}" }
         rename 'bonita-tenant-community.properties', 'tenant_template_engine/bonita-tenant-community-custom.properties'
     }
 }
@@ -64,7 +60,7 @@ publishing {
             pom { pom ->
                 name = "KireiBPM Platform Resources"
                 description = "KireiBPM Platform Resources serves to setup KireiBPM platform"
-                PomUtils.pomCommunityPublication(pom)
+                org.kireibpm.engine.gradle.PomUtils.pomCommunityPublication(pom)
             }
         }
     }
